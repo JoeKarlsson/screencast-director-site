@@ -1,0 +1,14 @@
+---
+// L2 (DECISIONS.md, 2026-12-09): three timeline clips and a spark. public/favicon.svg is the same drawing.
+interface Props {
+	size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" class="logo">
+	<rect width="32" height="32" rx="8" fill="#1a4be0" />
+	<rect x="5" y="8" width="13" height="4.5" rx="2.25" fill="#fff" />
+	<rect x="5" y="14.5" width="9" height="4.5" rx="2.25" fill="#fff" />
+	<rect x="5" y="21" width="15" height="4.5" rx="2.25" fill="#fff" />
+	<path transform="translate(15.5 3.5) scale(.5)" d="M16 5.5C16.9 11.6 20.4 15.1 26.5 16 20.4 16.9 16.9 20.4 16 26.5 15.1 20.4 11.6 16.9 5.5 16 11.6 15.1 15.1 11.6 16 5.5Z" fill="#fff" />
+</svg>

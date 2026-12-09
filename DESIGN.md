@@ -1,0 +1,108 @@
+# Design
+
+How the Screencast Director landing page looks, as built. Every value comes from `src/styles/global.css` unless another file is named. [DECISIONS.md](DECISIONS.md) outranks this file.
+
+## Overview
+
+A plain white page with one blue, set in one grotesk. It sells an AI video editor by showing the real editor: a large screenshot with three numbered pins, then short screen recordings of each feature. One black band (the plan file) and a black footer break up the white. It is not a SaaS template: no gradients, no glow, no cards floating on tinted backgrounds, no icon grids.
+
+## Colors
+
+| Name | Hex | Role | Source |
+|---|---|---|---|
+| bg | `#ffffff` | page background | `--bg` |
+| ink | `#111111` | text, the black band, the footer | `--ink`, `--black` |
+| muted | `#444444` | secondary text, notes, table headers | `--muted` |
+| blue | `#1a4be0` | buttons, pins, the logo, the highlighted comparison row's tint base | `--blue` |
+| blue hover | `#123bb8` | button hover | `--blue-hover` |
+| blue tint | `#eef2fd` | Screencast Director's row in the comparison table | `--blue-tint` |
+| blue on black | `#9db4ff` | links inside the black band | `--blue-on-black` |
+| surface | `#f4f4f4` | video background before the poster loads | `--surface` |
+| rule | `#e6e6e6` | comparison table row lines | `--rule` |
+| code | `#1d1d1d` on `#eeeeee` | the CLI block in the black band | `pre` |
+| footer text | `#dddddd` | footer | `--on-black` |
+
+Blue is the only color. It marks what you can act on (buttons) and the three pins; text links stay ink with an underline.
+
+## Typography
+
+| Role | Font | Size | Weight | Line height | Where |
+|---|---|---|---|---|---|
+| h1 | Host Grotesk | `clamp(40px, 5.6vw, 76px)` | 700 | 1.02 | hero, max 17ch |
+| section heading | Host Grotesk | `clamp(30px, 3.4vw, 46px)` | 700 | 1.08 | `.sec` |
+| feature heading | Host Grotesk | `clamp(26px, 2.8vw, 38px)` | 700 | 1.1 | `.row h3` |
+| closing heading | Host Grotesk | `clamp(36px, 4.6vw, 60px)` | 700 | 1.02 | `.end h2` |
+| lede | Host Grotesk | 20px | 400 | 1.6 | hero, max 62ch |
+| body | Host Grotesk | 17px | 400 | 1.6 | everywhere |
+| small | Host Grotesk | 14 to 15px | 400 | 1.6 | notes, table, footer, nav |
+| code | JetBrains Mono | 13px | 400 | 1.6 | the CLI block only |
+
+Both fonts are self-hosted latin subsets in `src/assets/fonts/`, hashed by Vite, `font-display: swap`. Host Grotesk is preloaded from `src/layouts/Base.astro`.
+
+## Layout
+
+- One column, `max-width: 1280px`, side padding 32px (`.wrap`, `--gutter`).
+- Spacing scale: `--s1` 0.5rem, `--s2` 1rem, `--s3` 1.5rem, `--s4` 2.5rem, `--s5` 3.5rem, `--s6` 4.5rem, `--s7` 6rem.
+- Feature rows: text and video side by side, `5fr / 7fr`, 56px gap. The closing section: `5fr / 6fr`.
+- Order: header, hero (h1, lede, Download, the pinned editor screenshot and its key), "What the AI does", "What you fine-tune", the black plan band, privacy, comparison table, closing Download, footer.
+
+## Responsive behavior
+
+| Width | What changes |
+|---|---|
+| ≤ 924px | "Scroll the table sideways" hint appears above the comparison table (min width 860px, scrolls in its own region). |
+| ≤ 860px | Feature rows, the closing section and the pin key stack to one column; header nav keeps only GitHub; footer stacks; header button grows to a 44px tap target. |
+| ≤ 400px | Gutter drops to 20px; the header nav hides, leaving the logo and Download. |
+
+At 320 and 390px nothing scrolls sideways (`e2e/smoke.spec.ts` checks both). Pins scale with `clamp(22px, 3vw, 34px)` so they stay on their targets at every width. At 2560px the column stays 1280px wide and centered; the footer's background runs full width. There are no `(hover: hover)` rules; hover only changes colors.
+
+## Shapes and depth
+
+- Radius 16px on screenshots, videos and the code block; buttons are fully rounded (999px); pins and key numbers are circles.
+- Pins have a 3px white outline so they read on the dark screenshot.
+- No shadows anywhere.
+
+## Components
+
+**Button** (`.btn`): one style.
+
+| Variant | Rest | Hover | Pressed | Focus | Disabled |
+|---|---|---|---|---|---|
+| `.btn` | blue, white 600 text, 13×22px padding | `#123bb8` | scale 0.98 | 3px blue outline, 3px offset | not styled |
+| `.btn.small` (header) | 8×16px, 15px text; 12×18px under 860px | same | same | same | not styled |
+
+**Links**: ink, underlined. Header and footer links drop the underline until hover; header links turn blue on hover. In the black band, links are `#9db4ff`.
+
+**Pin** (`.pin`, `.pin-1` to `.pin-3`): blue circle with a white number, positioned in percent of `src/assets/editor.png` (the preview, the clips track, the Ask box). Positions live in CSS classes because the CSP forbids inline styles.
+
+**Feature video** (`src/components/Clip.astro`): muted, looping, with native controls and a JPG poster; plays only while on screen (`src/scripts/videos.js`).
+
+**Comparison table**: plain rows split by 1px rules, Screencast Director's row tinted blue, data from `src/data/compare.json` with a dated sources list in a `<details>`.
+
+## Motion
+
+- Buttons: background color 150ms ease-out, press scale 100ms ease-out.
+- Videos play while on screen and pause off screen. Nothing animates on load.
+- Smooth scrolling for the in-page links, off under reduced motion.
+- Reduced motion: videos stay on their poster and play only from their controls.
+
+## Do's and don'ts
+
+- Lead with what it is: an AI video editor you edit by asking, then fine-tune yourself (2026-12-09).
+- Never mention "the talking rule" anywhere, in copy, alt text or captions (2026-12-09, Joe's words in DECISIONS.md).
+- White, biro blue `#1a4be0`, one black band (2026-12-09).
+- The logo is L2: three timeline clips and a four-point spark (2026-12-09). `public/favicon.svg` and `src/components/Logo.astro` are the same drawing.
+- Show the real editor and real recordings; no invented numbers, testimonials or screenshots.
+- No pills as labels, no small label above headings, no section numbering, no gradients, no glow, no negative letter-spacing.
+
+## Example prompts
+
+1. "Add a feature row under 'What you fine-tune': h3 at `clamp(26px, 2.8vw, 38px)`, two sentences of body at 17px, a muted 'By hand:' line at 15px, and a `Clip` with its MP4 and JPG poster in `public/media/`. Add it to `HAND_FEATURES` in `src/data/site.ts`."
+2. "Add a tool to the comparison table: a row in `src/data/compare.json` with a source URL from the tool's own pricing or docs page and today's date in `checked`. Use 'Not listed' when the page doesn't say."
+3. "Re-pin the editor screenshot after replacing `src/assets/editor.png`: update `.pin-1` to `.pin-3` in `src/styles/global.css` (percent of the image), then screenshot at 1440, 390 and 320px to check each pin sits on its target."
+
+## Known gaps
+
+- The editor screenshot (`src/assets/editor.png`, also on the share card) still shows "Talking Rule" in a recording name and a clip label; it needs recapturing.
+- Disabled button state: not styled (the page has no disabled buttons).
+- No dark mode: the page declares `color-scheme: only light`.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Share card</title>
+<style>
+@font-face { font-family: 'Host Grotesk'; src: url('../src/assets/fonts/host-grotesk-latin.woff2') format('woff2'); font-weight: 300 800; }
+html, body { margin: 0; }
+body { width: var(--w); height: var(--h); overflow: hidden; background: #fff; color: #111; font-family: 'Host Grotesk', sans-serif; display: grid; grid-template-columns: 540px 1fr; gap: 48px; align-items: center; padding: 0 0 0 64px; box-sizing: border-box; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; margin-bottom: 34px; white-space: nowrap; }
+h1 { font-size: 58px; line-height: 1.02; margin: 0; }
+h1 span { color: #1a4be0; }
+img { width: 900px; border-radius: 18px 0 0 18px; display: block; }
+</style>
+</head>
+<body>
+<div>
+	<div class="brand">
+		<svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true">
+			<rect width="32" height="32" rx="8" fill="#1a4be0" />
+			<rect x="5" y="8" width="13" height="4.5" rx="2.25" fill="#fff" />
+			<rect x="5" y="14.5" width="9" height="4.5" rx="2.25" fill="#fff" />
+			<rect x="5" y="21" width="15" height="4.5" rx="2.25" fill="#fff" />
+			<path transform="translate(15.5 3.5) scale(.5)" d="M16 5.5C16.9 11.6 20.4 15.1 26.5 16 20.4 16.9 16.9 20.4 16 26.5 15.1 20.4 11.6 16.9 5.5 16 11.6 15.1 15.1 11.6 16 5.5Z" fill="#fff" />
+		</svg>
+		Screencast Director
+	</div>
+	<h1>Your screen recording, <span>edited by AI</span> before you open the timeline</h1>
+</div>
+<img src="../src/assets/editor.png" alt="" />
+</body>
+</html>

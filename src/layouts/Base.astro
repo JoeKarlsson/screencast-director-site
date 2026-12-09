@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { CHANGELOG, DOCS, DOWNLOAD, GH, JOE, LICENSE, PRIVACY, VERSION } from '../data/site';
+import { home } from '../data/home';
+import hostGrotesk from '../assets/fonts/host-grotesk-latin.woff2?url';
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+	/** JSON-LD for the page, without @context */
+	structuredData?: Record<string, unknown>;
+}
+const { title, description, noindex = false, structuredData } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`${home}og.png`, Astro.site).href;
+const imageAlt = 'Screencast Director: the editor with its timeline and the Ask Claude box';
+// The policy rides in a meta tag, so it can't carry frame-ancestors or report-uri (GitHub Pages sets no headers)
+const CSP = [
+	"default-src 'self'",
+	"script-src 'self'",
+	"style-src 'self'",
+	"img-src 'self' data:",
+	"media-src 'self'",
+	"font-src 'self'",
+	"base-uri 'none'",
+	"form-action 'none'",
+	"object-src 'none'",
+].join('; ');
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{/* Built pages only: the dev server serves styles and scripts inline, which this policy blocks */}
+		{import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={CSP} />}
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		<meta name="author" content="Joe Karlsson" />
+		<link rel="icon" href={`${home}favicon.svg`} type="image/svg+xml" />
+		<link rel="icon" href={`${home}favicon-32.png`} type="image/png" sizes="32x32" />
+		<link rel="apple-touch-icon" href={`${home}apple-touch-icon.png`} />
+		<link rel="manifest" href={`${home}site.webmanifest`} />
+		<link rel="sitemap" href={`${home}sitemap.xml`} />
+		<meta name="color-scheme" content="only light" />
+		<meta name="darkreader-lock" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="preload" href={hostGrotesk} as="font" type="font/woff2" crossorigin />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Screencast Director" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={imageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
+		<meta name="twitter:image:alt" content={imageAlt} />
+		<meta name="twitter:creator" content="@joekarlsson1" />
+		{structuredData && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...structuredData }).replace(/</g, '\\u003c')} />}
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="wrap bar">
+			<a class="brand" href={home}><Logo />Screencast Director</a>
+			<nav aria-label="Main">
+				<a href={`${home}#features`}>Features</a>
+				<a href={`${home}#compare`}>Compare</a>
+				<a href={DOCS}>Docs</a>
+				<a href={GH}>GitHub</a>
+			</nav>
+			<a class="btn small" href={DOWNLOAD}>Download</a>
+		</header>
+		<main id="main">
+			<slot />
+		</main>
+		<footer class="foot">
+			<div>
+				<a class="brand" href={home}><Logo />Screencast Director</a>
+				<p>Free and open source under the MIT license. Version {VERSION}.</p>
+			</div>
+			<nav aria-label="Footer">
+				<ul>
+					<li><a href={DOWNLOAD}>Download</a></li>
+					<li><a href={GH}>GitHub</a></li>
+					<li><a href={DOCS}>Docs</a></li>
+					<li><a href={PRIVACY}>Privacy</a></li>
+					<li><a href={CHANGELOG}>Changelog</a></li>
+					<li><a href={LICENSE}>License</a></li>
+				</ul>
+			</nav>
+			<p>Made by <a href={JOE}>Joe Karlsson</a>.</p>
+		</footer>
+		<script>
+			import '../scripts/videos.js';
+		</script>
+	</body>
+</html>

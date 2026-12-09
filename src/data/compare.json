@@ -1,0 +1,114 @@
+{
+  "checked": "December 9, 2026",
+  "note": "\"Not listed\" means the tool's own product, pricing and docs pages don't mention it. Prices are list prices and change often.",
+  "columns": [
+    {"label": "Price"},
+    {"label": "Runs on"},
+    {"label": "Open source"},
+    {"label": "Zooms to clicks"},
+    {"label": "Cuts silence"},
+    {"label": "Transcribes on your Mac"},
+    {"label": "Edit by asking"},
+    {"label": "CLI and open project file"}
+  ],
+  "rows": [
+    {"name": "Screencast Director", "me": true, "cells": [
+      {"kind": "text", "text": "Free"},
+      {"kind": "text", "text": "Mac (Apple silicon)"},
+      {"kind": "yes", "text": "MIT"},
+      {"kind": "yes"},
+      {"kind": "yes"},
+      {"kind": "yes", "text": "whisper.cpp"},
+      {"kind": "yes", "text": "Claude or any OpenAI-compatible model"},
+      {"kind": "yes", "text": "director CLI, plan.json"}
+    ]},
+    {"name": "Screen Studio", "cells": [
+      {"kind": "text", "text": "$9/mo yearly, $29/mo monthly"},
+      {"kind": "text", "text": "Mac"},
+      {"kind": "no"},
+      {"kind": "yes"},
+      {"kind": "yes", "text": "Yes, plus fillers"},
+      {"kind": "yes", "text": "Yes, cloud optional"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "no", "text": "Not listed"}
+    ]},
+    {"name": "Cap", "cells": [
+      {"kind": "text", "text": "Free for personal use; $29/yr or $58 once"},
+      {"kind": "text", "text": "Mac, Windows, Linux"},
+      {"kind": "yes", "text": "AGPLv3"},
+      {"kind": "yes"},
+      {"kind": "yes", "text": "Shortens pauses"},
+      {"kind": "yes", "text": "Whisper captions"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "yes", "text": "cap CLI, .cap project"}
+    ]},
+    {"name": "Descript", "cells": [
+      {"kind": "text", "text": "Free tier (watermark); from $16/mo"},
+      {"kind": "text", "text": "Mac, Windows, web"},
+      {"kind": "no"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "yes", "text": "Yes, plus fillers"},
+      {"kind": "no", "text": "No, cloud"},
+      {"kind": "yes", "text": "Underlord"},
+      {"kind": "no", "text": "API, no CLI"}
+    ]},
+    {"name": "Tella", "cells": [
+      {"kind": "text", "text": "From $16/mo yearly"},
+      {"kind": "text", "text": "Mac, Windows, web"},
+      {"kind": "no"},
+      {"kind": "yes"},
+      {"kind": "yes", "text": "Yes, plus fillers"},
+      {"kind": "no", "text": "No, cloud"},
+      {"kind": "yes", "text": "Tella Agent"},
+      {"kind": "no", "text": "API, no CLI"}
+    ]},
+    {"name": "Camtasia", "cells": [
+      {"kind": "text", "text": "From $39/yr (watermark)"},
+      {"kind": "text", "text": "Mac, Windows, web"},
+      {"kind": "no"},
+      {"kind": "yes", "text": "SmartFocus"},
+      {"kind": "yes", "text": "Essentials and up"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "no"}
+    ]},
+    {"name": "Loom", "cells": [
+      {"kind": "text", "text": "Free tier; AI edits on Business+AI, $24/user/mo"},
+      {"kind": "text", "text": "Mac, Windows, phones, Chrome"},
+      {"kind": "no"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "yes", "text": "Business+AI only"},
+      {"kind": "no", "text": "No, cloud"},
+      {"kind": "no", "text": "Not listed"},
+      {"kind": "no"}
+    ]},
+    {"name": "OBS Studio", "cells": [
+      {"kind": "text", "text": "Free"},
+      {"kind": "text", "text": "Mac, Windows, Linux"},
+      {"kind": "yes", "text": "GPL-2.0"},
+      {"kind": "no", "text": "No, records only"},
+      {"kind": "no"},
+      {"kind": "no"},
+      {"kind": "no"},
+      {"kind": "no", "text": "Scripting, no edit file"}
+    ]}
+  ],
+  "sources": [
+    {"label": "Screen Studio pricing", "url": "https://screen.studio/pricing"},
+    {"label": "Screen Studio features", "url": "https://screen.studio/"},
+    {"label": "Screen Studio captions guide", "url": "https://screen.studio/guide/captions"},
+    {"label": "Cap pricing", "url": "https://cap.so/pricing"},
+    {"label": "Cap changelog", "url": "https://cap.so/changelog"},
+    {"label": "Cap on GitHub", "url": "https://github.com/CapSoftware/Cap"},
+    {"label": "Descript pricing", "url": "https://www.descript.com/pricing"},
+    {"label": "Descript features", "url": "https://www.descript.com/features"},
+    {"label": "Descript transcription", "url": "https://help.descript.com/hc/en-us/articles/10249424286477-Automatic-transcription"},
+    {"label": "Tella pricing", "url": "https://www.tella.com/pricing"},
+    {"label": "Tella changelog", "url": "https://help.tella.com/docs/changelog"},
+    {"label": "Camtasia store", "url": "https://www.techsmith.com/store/camtasia"},
+    {"label": "Camtasia Mac 2026 version history", "url": "https://support.techsmith.com/hc/en-us/articles/41263167862285-Camtasia-Mac-2026-Version-History"},
+    {"label": "Loom pricing", "url": "https://www.loom.com/pricing"},
+    {"label": "Loom AI features", "url": "https://support.atlassian.com/loom/docs/loom-ai-features/"},
+    {"label": "OBS Studio", "url": "https://obsproject.com/"}
+  ]
+}

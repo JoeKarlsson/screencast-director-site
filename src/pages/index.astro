@@ -1,0 +1,133 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Clip from '../components/Clip.astro';
+import editor from '../assets/editor.png';
+import compare from '../data/compare.json';
+import {
+	AI_FEATURES, CLI_CODE, CLI_DOCS, DESCRIPTION, DOWNLOAD, EDITED, GH, HAND_FEATURES, HEADLINE, LEDE, NOT_NOTARIZED,
+	PINS, PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RECORDED, REQUIREMENTS, TITLE, VERSION,
+} from '../data/site';
+
+const groups = [
+	{ id: 'ai', heading: 'What the AI does', features: AI_FEATURES },
+	{ id: 'hand', heading: 'What you fine-tune', features: HAND_FEATURES },
+];
+
+const structuredData = {
+	'@type': 'SoftwareApplication',
+	name: 'Screencast Director',
+	description: DESCRIPTION,
+	applicationCategory: 'MultimediaApplication',
+	operatingSystem: 'macOS 15 or later (Apple silicon)',
+	softwareVersion: VERSION,
+	downloadUrl: DOWNLOAD,
+	codeRepository: GH,
+	license: 'https://opensource.org/license/mit',
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+	author: { '@type': 'Person', name: 'Joe Karlsson', url: 'https://www.joekarlsson.com' },
+};
+---
+<Base title={TITLE} description={DESCRIPTION} structuredData={structuredData}>
+	<section class="wrap hero">
+		<h1>{HEADLINE}</h1>
+		<p class="lede">{LEDE}</p>
+		<div class="cta">
+			<a class="btn" href={DOWNLOAD}>Download for Mac</a>
+			<small>Free and open source. {REQUIREMENTS}.<br />{NOT_NOTARIZED}</small>
+		</div>
+		<figure class="shot">
+			<div class="pins">
+				{PINS.map((p) => <span class={`pin pin-${p.n}`} aria-hidden="true">{p.n}</span>)}
+				<Picture
+					src={editor}
+					formats={['avif', 'webp']}
+					widths={[640, 1280, 1920]}
+					sizes="(max-width: 1344px) calc(100vw - 64px), 1280px"
+					alt="The editor: preview with captions and a camera bubble, a timeline of clips, layouts and titles, and the Ask Claude box under it"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</div>
+			<figcaption>
+				<ol class="key">
+					{PINS.map((p) => <li><span class="n" aria-hidden="true">{p.n}</span><span><b>{p.title}</b>{p.body}</span></li>)}
+				</ol>
+				<p class="ba">The recording above: {RECORDED} recorded, {EDITED} edited.</p>
+			</figcaption>
+		</figure>
+	</section>
+
+	<div class="wrap" id="features">
+		{groups.map((g) => (
+			<section class="group" aria-labelledby={`${g.id}-h`}>
+				<h2 class="sec" id={`${g.id}-h`}>{g.heading}</h2>
+				{g.features.map((f) => (
+					<div class="row" id={f.id}>
+						<div>
+							<h3>{f.title}</h3>
+							<p>{f.body}</p>
+							<p class="hand"><b>By hand:</b> {f.hand}</p>
+						</div>
+						<Clip name={f.video} width={f.width} height={f.height} alt={f.alt} />
+					</div>
+				))}
+			</section>
+		))}
+	</div>
+
+	<section class="band" id="plan" aria-labelledby="plan-h">
+		<div class="wrap row">
+			<div>
+				<h2 class="sec" id="plan-h">{PLAN_TITLE}</h2>
+				<p>{PLAN_BODY}</p>
+				<ul class="links">
+					<li><a href={PLAN_FORMAT}>The plan format</a></li>
+					<li><a href={CLI_DOCS}>The CLI</a></li>
+				</ul>
+			</div>
+			<pre tabindex="0" aria-label="director CLI examples"><code>{CLI_CODE}</code></pre>
+		</div>
+	</section>
+
+	<section class="wrap row privacy" id="privacy" aria-labelledby="privacy-h">
+		<h2 class="sec" id="privacy-h">{PRIVACY_TITLE}</h2>
+		<p>{PRIVACY_BODY} <a href={PRIVACY}>Read the privacy page</a>.</p>
+	</section>
+
+	<section class="wrap compare" id="compare" aria-labelledby="compare-h">
+		<h2 class="sec" id="compare-h">How it compares</h2>
+		<p class="cmp-hint">Scroll the table sideways for every column.</p>
+		<div class="cmp-wrap" tabindex="0" role="region" aria-labelledby="compare-h">
+			<table class="cmp">
+				<thead>
+					<tr><th scope="col"><span class="sr">Tool</span></th>{compare.columns.map((c) => <th scope="col">{c.label}</th>)}</tr>
+				</thead>
+				<tbody>
+					{compare.rows.map((r) => (
+						<tr class={'me' in r ? 'me' : undefined}>
+							<th scope="row">{r.name}</th>
+							{r.cells.map((c) => (
+								<td>{c.kind === 'yes' ? <b>{c.text ?? 'Yes'}</b> : c.kind === 'no' ? <span class="no">{c.text ?? 'No'}</span> : c.text}</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<p class="cmp-note">{compare.note} <a href="#sources">Sources</a>.</p>
+		<details id="sources" class="sources">
+			<summary>Sources, checked {compare.checked}</summary>
+			<ul>{compare.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+		</details>
+	</section>
+
+	<section class="wrap end" aria-labelledby="end-h">
+		<div>
+			<h2 id="end-h">Record your next demo and let it make the first cut</h2>
+			<a class="btn" href={DOWNLOAD}>Download for Mac</a>
+			<p class="note">{NOT_NOTARIZED}</p>
+		</div>
+		<Clip name="hero" width={640} height={360} alt={AI_FEATURES[0].alt} />
+	</section>
+</Base>

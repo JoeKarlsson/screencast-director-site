@@ -1,0 +1,28 @@
+{
+	"name": "screencast-director-site",
+	"private": true,
+	"type": "module",
+	"description": "The landing page for Screencast Director, a free, open-source AI video editor for Mac screen recordings.",
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"e2e": "playwright test",
+		"lighthouse": "lhci autorun",
+		"lint:comments": "sh scripts/check-comments.sh",
+		"icons": "node scripts/make-icons.mjs",
+		"share-card": "node scripts/render-share-card.mjs"
+	},
+	"dependencies": {
+		"astro": "7.4.14"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
+		"@lhci/cli": "0.16.1",
+		"@playwright/test": "1.65.1",
+		"sharp": "0.35.6"
+	}
+}
