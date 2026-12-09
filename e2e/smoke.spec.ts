@@ -31,11 +31,11 @@ test('the home page has no serious or critical axe violations', async ({ page })
 	expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(' | ')}`)).toEqual([]);
 });
 
-test('every Download button points at the latest GitHub release', async ({ page }) => {
+test('every Download button downloads the newest release zip', async ({ page }) => {
 	await page.goto('./');
 	const hrefs = await page.getByRole('link', { name: /^Download/ }).evaluateAll((links) => links.map((a) => a.getAttribute('href')));
 	expect(hrefs.length).toBeGreaterThanOrEqual(2);
-	for (const href of hrefs) expect(href).toBe('https://github.com/JoeKarlsson/screencast-director/releases/latest');
+	for (const href of hrefs) expect(href).toBe('https://github.com/JoeKarlsson/screencast-director/releases/latest/download/Screencast-Director.zip');
 });
 
 test('the link preview tags name an image that exists', async ({ page, request }) => {
@@ -55,6 +55,32 @@ test('a missing page answers 404 with a way home', async ({ page }) => {
 	await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
 
+test('a video the visitor paused stays paused after scrolling away and back', async ({ page, browserName }) => {
+	test.skip(browserName === 'webkit', "Playwright's WebKit can't play H.264");
+	await page.goto('./');
+	const video = page.locator('#draft video');
+	await video.scrollIntoViewIfNeeded();
+	await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+	await video.evaluate((v: HTMLVideoElement) => v.pause());
+	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+	await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.getBoundingClientRect().bottom < 0)).toBe(true);
+	// The page's observer was registered first, so it has acted by the time this one sees the video come back
+	await video.evaluate((v: HTMLVideoElement) => new Promise<void>((resolve) => {
+		const seen = new IntersectionObserver(([entry]) => { if (entry.intersectionRatio >= 0.5) { seen.disconnect(); resolve(); } }, { threshold: 0.5 });
+		seen.observe(v);
+		v.scrollIntoView({ block: 'center' });
+	}));
+	expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+	// A video the script paused for scrolling does start again
+	const other = page.locator('#ask video');
+	await other.scrollIntoViewIfNeeded();
+	await expect.poll(() => other.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+	await page.evaluate(() => scrollTo(0, 0));
+	await expect.poll(() => other.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+	await other.scrollIntoViewIfNeeded();
+	await expect.poll(() => other.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+});
+
 test.describe('the narrowest phones', () => {
 	test.skip(({ isMobile }) => isMobile, 'set widths on the desktop project only');
 
@@ -72,6 +98,19 @@ test.describe('the narrowest phones', () => {
 			await page.goto('./');
 			await page.waitForLoadState('networkidle');
 			expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+		});
+	}
+
+	for (const width of [320, 390, 1440]) {
+		test(`the header spans the column at ${width} px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto('./');
+			const h1 = await page.locator('h1').boundingBox();
+			const brand = await page.locator('header .brand').boundingBox();
+			const button = await page.locator('header .btn').boundingBox();
+			expect(Math.round(brand!.x)).toBe(Math.round(h1!.x));
+			// The Download button ends on the column's right edge, the mirror of the h1's left edge
+			expect(Math.round(button!.x + button!.width)).toBe(Math.round(width - h1!.x));
 		});
 	}
 });

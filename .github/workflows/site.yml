@@ -20,8 +20,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # Playwright's image ships its browsers and their system libraries. Keep the tag in step with @playwright/test.
-    container: mcr.microsoft.com/playwright:v1.65.1-resolute
+    # Playwright's image ships its browsers and their system libraries. Keep the tag in step with @playwright/test,
+    # and pinned by digest (`docker buildx imagetools inspect <image>`): Dependabot doesn't update container images
+    container: mcr.microsoft.com/playwright:v1.65.1-resolute@sha256:dcf385f7a31aa1cbb0a7a0c97a539142bf70480b661f89f26a774ec1fe2edd1d
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

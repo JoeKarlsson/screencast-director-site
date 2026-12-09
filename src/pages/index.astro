@@ -6,7 +6,7 @@ import editor from '../assets/editor.png';
 import compare from '../data/compare.json';
 import {
 	AI_FEATURES, CLI_CODE, CLI_DOCS, DESCRIPTION, DOWNLOAD, EDITED, GH, HAND_FEATURES, HEADLINE, LEDE, NOT_NOTARIZED,
-	PINS, PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RECORDED, REQUIREMENTS, TITLE, VERSION,
+	PINS, PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RECORDED, RELEASES, REQUIREMENTS, SETUP, SETUP_CMD, TITLE, VERSION,
 } from '../data/site';
 
 const groups = [
@@ -34,7 +34,7 @@ const structuredData = {
 		<p class="lede">{LEDE}</p>
 		<div class="cta">
 			<a class="btn" href={DOWNLOAD}>Download for Mac</a>
-			<small>Free and open source. {REQUIREMENTS}.<br />{NOT_NOTARIZED}</small>
+			<small>Free and open source. {REQUIREMENTS}. <a href={RELEASES}>Release notes</a><br />{SETUP} <code>{SETUP_CMD}</code>.<br />{NOT_NOTARIZED}</small>
 		</div>
 		<figure class="shot">
 			<div class="pins">
@@ -99,7 +99,7 @@ const structuredData = {
 		<h2 class="sec" id="compare-h">How it compares</h2>
 		<p class="cmp-hint">Scroll the table sideways for every column.</p>
 		<div class="cmp-wrap" tabindex="0" role="region" aria-labelledby="compare-h">
-			<table class="cmp">
+			<table class="cmp" aria-labelledby="compare-h">
 				<thead>
 					<tr><th scope="col"><span class="sr">Tool</span></th>{compare.columns.map((c) => <th scope="col">{c.label}</th>)}</tr>
 				</thead>
@@ -115,7 +115,7 @@ const structuredData = {
 				</tbody>
 			</table>
 		</div>
-		<p class="cmp-note">{compare.note} <a href="#sources">Sources</a>.</p>
+		<p class="cmp-note">{compare.note}</p>
 		<details id="sources" class="sources">
 			<summary>Sources, checked {compare.checked}</summary>
 			<ul>{compare.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>

@@ -2,7 +2,9 @@
 // (github.com/JoeKarlsson/screencast-director) and the real publish-demo recording.
 
 export const GH = 'https://github.com/JoeKarlsson/screencast-director';
-export const DOWNLOAD = `${GH}/releases/latest`;
+// The newest release's zip: release.sh uploads it under this version-free name every time
+export const DOWNLOAD = `${GH}/releases/latest/download/Screencast-Director.zip`;
+export const RELEASES = `${GH}/releases/latest`;
 export const DOCS = `${GH}/tree/main/docs`;
 export const PRIVACY = `${GH}/blob/main/docs/privacy.md`;
 export const CHANGELOG = `${GH}/blob/main/CHANGELOG.md`;
@@ -12,6 +14,8 @@ export const CLI_DOCS = `${GH}/blob/main/docs/cli.md`;
 export const JOE = 'https://www.joekarlsson.com';
 export const VERSION = '0.3.0';
 export const REQUIREMENTS = 'Apple silicon, macOS 15 or later';
+export const SETUP = 'On first launch, Getting Started walks you through permissions, a Whisper model and';
+export const SETUP_CMD = 'brew install whisper-cpp ffmpeg';
 export const NOT_NOTARIZED = 'Not notarized yet: the first launch needs Open Anyway in System Settings, Privacy & Security.';
 
 export const TITLE = 'Screencast Director: an AI video editor for Mac screen recordings';
@@ -58,7 +62,7 @@ export const AI_FEATURES: Feature[] = [
 	{
 		id: 'ask',
 		title: 'Ask for the edit you want',
-		body: "Type what you'd tell an editor. Claude changes the edit, Claude Code checks stills of its own zooms and cuts before it answers, and ⌘Z undoes it. Use your Claude Code login, the Anthropic API or any OpenAI-compatible endpoint, local Ollama included. Skip it and everything else still works.",
+		body: "Type what you'd tell an editor. Claude changes the edit, and Claude Code checks stills of its own zooms and cuts before it answers. Use your Claude Code login, the Anthropic API or any OpenAI-compatible endpoint, local Ollama included. Skip it and everything else still works.",
 		hand: '⌘Z undoes anything Claude changed.',
 		video: 'ui-ai-provider',
 		width: 640,

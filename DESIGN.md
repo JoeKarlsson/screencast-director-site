@@ -19,23 +19,25 @@ A plain white page with one blue, set in one grotesk. It sells an AI video edito
 | blue on black | `#9db4ff` | links inside the black band | `--blue-on-black` |
 | surface | `#f4f4f4` | video background before the poster loads | `--surface` |
 | rule | `#e6e6e6` | comparison table row lines | `--rule` |
-| code | `#1d1d1d` on `#eeeeee` | the CLI block in the black band | `pre` |
+| no | `#666666` | "No" cells in the comparison table | `--no` |
+| code | `#eeeeee` on `#1d1d1d` | the CLI block in the black band | `pre` |
 | footer text | `#dddddd` | footer | `--on-black` |
 
-Blue is the only color. It marks what you can act on (buttons) and the three pins; text links stay ink with an underline.
+Blue is the only color. It marks what you can act on (buttons) and the three pins. Text links are underlined and take the color of the text around them: ink in body copy, `#444` in notes and the sources list.
 
 ## Typography
 
 | Role | Font | Size | Weight | Line height | Where |
 |---|---|---|---|---|---|
-| h1 | Host Grotesk | `clamp(40px, 5.6vw, 76px)` | 700 | 1.02 | hero, max 17ch |
-| section heading | Host Grotesk | `clamp(30px, 3.4vw, 46px)` | 700 | 1.08 | `.sec` |
-| feature heading | Host Grotesk | `clamp(26px, 2.8vw, 38px)` | 700 | 1.1 | `.row h3` |
-| closing heading | Host Grotesk | `clamp(36px, 4.6vw, 60px)` | 700 | 1.02 | `.end h2` |
+| h1 | Host Grotesk | `clamp(2.5rem, 1.5rem + 4vw, 4.75rem)` | 700 | 1.02 | hero, max 17ch |
+| section heading | Host Grotesk | `clamp(1.875rem, 1.25rem + 2vw, 2.875rem)` | 700 | 1.08 | `.sec` |
+| feature heading | Host Grotesk | `clamp(1.625rem, 1.125rem + 1.6vw, 2.375rem)` | 700 | 1.1 | `.row h3` |
+| closing heading | Host Grotesk | `clamp(2.25rem, 1.25rem + 3vw, 3.75rem)` | 700 | 1.02 | `.end h2` |
 | lede | Host Grotesk | 20px | 400 | 1.6 | hero, max 62ch |
-| body | Host Grotesk | 17px | 400 | 1.6 | everywhere |
+| body | Host Grotesk | 1.0625rem (17px) | 400 | 1.6 | everywhere |
+| code | JetBrains Mono | 0.9em | 400 | inherit | inline `code`, e.g. the brew command under the hero button |
 | small | Host Grotesk | 14 to 15px | 400 | 1.6 | notes, table, footer, nav |
-| code | JetBrains Mono | 13px | 400 | 1.6 | the CLI block only |
+| code block | JetBrains Mono | 13px | 400 | 1.6 | the CLI block |
 
 Both fonts are self-hosted latin subsets in `src/assets/fonts/`, hashed by Vite, `font-display: swap`. Host Grotesk is preloaded from `src/layouts/Base.astro`.
 
@@ -44,17 +46,18 @@ Both fonts are self-hosted latin subsets in `src/assets/fonts/`, hashed by Vite,
 - One column, `max-width: 1280px`, side padding 32px (`.wrap`, `--gutter`).
 - Spacing scale: `--s1` 0.5rem, `--s2` 1rem, `--s3` 1.5rem, `--s4` 2.5rem, `--s5` 3.5rem, `--s6` 4.5rem, `--s7` 6rem.
 - Feature rows: text and video side by side, `5fr / 7fr`, 56px gap. The closing section: `5fr / 6fr`.
-- Order: header, hero (h1, lede, Download, the pinned editor screenshot and its key), "What the AI does", "What you fine-tune", the black plan band, privacy, comparison table, closing Download, footer.
+- Body sizes are in rem, so a larger default font in the browser's settings scales the page. The body fills the window height so the footer sits at the bottom of a short page (the 404).
+- Order: header, hero (h1, lede, Download, a note with the requirements, release notes link, first-launch setup and the not-notarized step, then the pinned editor screenshot and its key), "What the AI does", "What you fine-tune", the black plan band, privacy, comparison table, closing Download, footer.
 
 ## Responsive behavior
 
 | Width | What changes |
 |---|---|
 | ≤ 924px | "Scroll the table sideways" hint appears above the comparison table (min width 860px, scrolls in its own region). |
-| ≤ 860px | Feature rows, the closing section and the pin key stack to one column; header nav keeps only GitHub; footer stacks; header button grows to a 44px tap target. |
+| ≤ 860px | The logo link grows to 44px tall. Feature rows, the closing section and the pin key stack to one column; header nav keeps only GitHub; footer stacks; header button grows to a 44px tap target. |
 | ≤ 400px | Gutter drops to 20px; the header nav hides, leaving the logo and Download. |
 
-At 320 and 390px nothing scrolls sideways (`e2e/smoke.spec.ts` checks both). Pins scale with `clamp(22px, 3vw, 34px)` so they stay on their targets at every width. At 2560px the column stays 1280px wide and centered; the footer's background runs full width. There are no `(hover: hover)` rules; hover only changes colors.
+At 320 and 390px nothing scrolls sideways (`e2e/smoke.spec.ts` checks both). Pins scale with `clamp(22px, 3vw, 34px)` so they stay on their targets at every width. At 2560px the column stays 1280px wide and centered; the black band's and the footer's backgrounds run full width. There are no `(hover: hover)` rules; hover only changes colors.
 
 ## Shapes and depth
 
@@ -68,23 +71,25 @@ At 320 and 390px nothing scrolls sideways (`e2e/smoke.spec.ts` checks both). Pin
 
 | Variant | Rest | Hover | Pressed | Focus | Disabled |
 |---|---|---|---|---|---|
-| `.btn` | blue, white 600 text, 13×22px padding | `#123bb8` | scale 0.98 | 3px blue outline, 3px offset | not styled |
+| `.btn` | blue, white 600 text, 13×22px padding | `#123bb8` | scale 0.97 in 60ms | 3px blue outline, 3px offset | not styled |
 | `.btn.small` (header) | 8×16px, 15px text; 12×18px under 860px | same | same | same | not styled |
 
-**Links**: ink, underlined. Header and footer links drop the underline until hover; header links turn blue on hover. In the black band, links are `#9db4ff`.
+**Download**: every Download button fetches `releases/latest/download/Screencast-Director.zip` from the app repo, a version-free copy `macos/release.sh` uploads with each release. "Release notes" under the hero button opens the release page.
 
-**Pin** (`.pin`, `.pin-1` to `.pin-3`): blue circle with a white number, positioned in percent of `src/assets/editor.png` (the preview, the clips track, the Ask box). Positions live in CSS classes because the CSP forbids inline styles.
+**Links**: underlined, the color of the surrounding text. Header and footer links drop the underline until hover; header links turn blue on hover. In the black band, links are `#9db4ff`.
+
+**Pin** (`.pin`, `.pin-1` to `.pin-3`): blue circle with a white number, positioned in percent of `src/assets/editor.png` (the preview, the Words row of the timeline, the Ask box). Positions live in CSS classes because the CSP forbids inline styles.
 
 **Feature video** (`src/components/Clip.astro`): muted, looping, with native controls and a JPG poster; plays only while on screen (`src/scripts/videos.js`).
 
-**Comparison table**: plain rows split by 1px rules, Screencast Director's row tinted blue, data from `src/data/compare.json` with a dated sources list in a `<details>`.
+**Comparison table**: plain rows split by 1px rules, Screencast Director's row tinted blue, the tool-name column sticky so it stays in view while a phone scrolls the table sideways, data from `src/data/compare.json` with a dated sources list in a `<details>`.
 
 ## Motion
 
-- Buttons: background color 150ms ease-out, press scale 100ms ease-out.
-- Videos play while on screen and pause off screen. Nothing animates on load.
+- Buttons: background color 150ms ease-out; press to scale 0.97 in 60ms, release in 100ms ease-out.
+- Videos play while at least half of one is on screen and pause when it leaves. A video the visitor paused stays paused. Posters load lazily where the browser supports it. Nothing animates on load.
 - Smooth scrolling for the in-page links, off under reduced motion.
-- Reduced motion: videos stay on their poster and play only from their controls.
+- Reduced motion: videos stay on their poster and play only from their controls; turning it on pauses any that are playing. Buttons change color instantly and don't scale.
 
 ## Do's and don'ts
 

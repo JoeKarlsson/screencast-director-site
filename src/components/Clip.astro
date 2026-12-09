@@ -9,6 +9,6 @@ interface Props {
 }
 const { name, width, height, alt } = Astro.props;
 ---
-<video data-loop muted loop playsinline controls preload="none" width={width} height={height} poster={`${home}media/${name}.jpg`} aria-label={alt}>
+<video data-loop muted loop playsinline controls preload="none" loading="lazy" width={width} height={height} poster={`${home}media/${name}.jpg`} aria-label={alt}>
 	<source src={`${home}media/${name}.mp4`} type="video/mp4" />
 </video>
