@@ -13,6 +13,10 @@ export default defineConfig({
 	use: {
 		baseURL: `http://localhost:${port}/`,
 		trace: 'retain-on-failure',
+		// The feature map auto-plays a clip on every page, and many headless browsers
+		// decoding video at once stall their renderers: clicks and evaluate() hang for
+		// 30 s. Reduced motion stops the clips; tests about clips turn motion back on.
+		reducedMotion: 'reduce',
 		launchOptions: process.env.CHROME ? { executablePath: process.env.CHROME } : {},
 	},
 	projects: [
