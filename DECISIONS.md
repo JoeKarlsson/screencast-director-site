@@ -28,4 +28,10 @@ Joe's verdicts on the site's design, newest last. These outrank DESIGN.md.
 - **"What the AI does" doesn't work:** big videos with paragraphs beside them. Wants a more concise list of features.
 - **Too much text up front.**
 - **Editor screenshot is out of date**, and the pins do nothing on hover. Wants the page more interactive; it reads flat.
+## 2026-12-09: round 3 (A hover the editor, B pick a feature, C try the Ask box)
+
+- **Approved: A and C together.** The shorter hero (lede, Download, one meta line; setup and notarization move to the FAQ), the editor screenshot with hover/tap areas linked to a short list (A), and the clickable publish-demo timeline drawn from its real plan.json followed by a two-column list of one-line features (C). The six big video rows go.
+- **Fresh editor screenshot:** OK to take over the Mac to capture one with `macos/app-shot.sh`.
+
 - **Links that leave the page open in a new tab** (GitHub, docs, sources, anything off-site). Download stays in place: it downloads a file.
+- **Videos over stills:** it's a video app, so the features should show as videos rather than a still screenshot. (Joe, mid-build of A and C.)

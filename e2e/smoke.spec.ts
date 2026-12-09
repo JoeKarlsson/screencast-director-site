@@ -6,10 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 const watchErrors = (page: Page) => {
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
-	// Playwright's macOS WebKit with an iPhone profile logs this for any <video controls>, even a bare one with no CSP:
-	// it can't find its own control icons. It isn't the page's error.
-	const webkitControlIcons = /^Button failed to load, iconName = \w+-placard,/;
-	page.on('console', (m) => { if (m.type() === 'error' && !webkitControlIcons.test(m.text())) errors.push(m.text()); });
+	page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 	return errors;
 };
 
@@ -63,39 +60,55 @@ test('a missing page answers 404 with a way home', async ({ page }) => {
 	await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
 
-test('a video the visitor paused stays paused after scrolling away and back', async ({ page, browserName }) => {
-	test.skip(browserName === 'webkit', "Playwright's WebKit can't play H.264");
+test('hovering a feature lights its area and plays its clip of the app', async ({ page, browserName, isMobile }) => {
+	const errors = watchErrors(page);
 	await page.goto('./');
-	const video = page.locator('#draft video');
-	await video.scrollIntoViewIfNeeded();
-	await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
-	await video.evaluate((v: HTMLVideoElement) => v.pause());
-	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-	await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.getBoundingClientRect().bottom < 0)).toBe(true);
-	// The page's observer was registered first, so it has acted by the time this one sees the video come back
-	await video.evaluate((v: HTMLVideoElement) => new Promise<void>((resolve) => {
-		const seen = new IntersectionObserver(([entry]) => { if (entry.intersectionRatio >= 0.5) { seen.disconnect(); resolve(); } }, { threshold: 0.5 });
-		seen.observe(v);
-		v.scrollIntoView({ block: 'center' });
-	}));
-	expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-	// A video the script paused for scrolling does start again
-	const other = page.locator('#ask video');
-	await other.scrollIntoViewIfNeeded();
-	await expect.poll(() => other.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
-	await page.evaluate(() => scrollTo(0, 0));
-	await expect.poll(() => other.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-	await other.scrollIntoViewIfNeeded();
-	await expect.poll(() => other.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+	const row = page.locator('.flist button[data-spot="camera"]');
+	if (isMobile) await row.tap();
+	else await row.hover();
+	await expect(row).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.locator('.spot-camera')).toHaveClass(/\bon\b/);
+	const video = page.locator('[data-map-video]');
+	await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
+	// Playwright's WebKit can't play H.264
+	if (browserName !== 'webkit') await expect(video).toHaveClass(/\bon\b/);
+	await page.keyboard.press('Escape');
+	await expect(row).toHaveAttribute('aria-pressed', 'false');
+	expect(errors).toEqual([]);
+});
+
+test('every feature area has its clip', async ({ page, request }) => {
+	await page.goto('./');
+	const ids = await page.locator('.spot').evaluateAll((spots) => spots.map((s) => (s as HTMLElement).dataset.spot));
+	expect(ids.length).toBe(5);
+	for (const id of ids) {
+		const clip = await request.get(`media/feature-${id}.mp4`);
+		expect(clip.status(), id).toBe(200);
+		expect(clip.headers()['content-type'], id).toContain('video/mp4');
+	}
+});
+
+test('the demo timeline comes to the lengths the app shows', async ({ page }) => {
+	await page.goto('./');
+	const length = page.locator('[data-demo-length]');
+	await expect(length).toHaveText('1:18.5');
+	await page.locator('[data-ask="cut"]').click();
+	await expect(length).toHaveText('0:41.3');
+	for (const id of ['captions', 'titles', 'cards']) await page.locator(`[data-ask="${id}"]`).click();
+	await expect(length).toHaveText('0:47.3');
+	await page.locator('[data-demo-reset]').click();
+	await expect(length).toHaveText('1:18.5');
+	await expect(page.locator('[data-ask][aria-pressed="true"]')).toHaveCount(0);
 });
 
 test.describe('the narrowest phones', () => {
 	test.skip(({ isMobile }) => isMobile, 'set widths on the desktop project only');
 
-	test('every heading starts on the same left edge as the h1', async ({ page }) => {
+	test('every section heading starts on the same left edge as the h1', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('./');
-		const lefts = await page.locator('h1, h2').evaluateAll((hs) => hs.map((h) => `${h.textContent?.trim().slice(0, 24)}: ${Math.round(h.getBoundingClientRect().left)}`));
+		// The feature list's two column heads sit over their columns
+		const lefts = await page.locator('h1, h2:not(.flist-h)').evaluateAll((hs) => hs.map((h) => `${h.textContent?.trim().slice(0, 24)}: ${Math.round(h.getBoundingClientRect().left)}`));
 		const edge = lefts[0].split(': ')[1];
 		expect(lefts.filter((l) => !l.endsWith(`: ${edge}`))).toEqual([]);
 	});

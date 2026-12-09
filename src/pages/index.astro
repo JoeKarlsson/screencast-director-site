@@ -2,18 +2,18 @@
 import Out from '../components/Out.astro';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Clip from '../components/Clip.astro';
 import editor from '../assets/editor.png';
 import compare from '../data/compare.json';
 import {
-	AI_FEATURES, CLI_CODE, CLI_DOCS, DESCRIPTION, DOWNLOAD, EDITED, GH, HAND_FEATURES, HEADLINE, LEDE, NOT_NOTARIZED,
-	PINS, PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RECORDED, RELEASES, RELEASED, REQUIREMENTS, SETUP, SETUP_CMD, TITLE, VERSION, FAQ, ISSUES, CONTRIBUTING,
+	CLI_CODE, CLI_DOCS, CONTRIBUTING, DEMO_ASKS, DEMO_SEGMENTS, DEMO_TITLES, DESCRIPTION, DOWNLOAD, FAQ, GH, HEADLINE, ISSUES, LEDE, MORE,
+	PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RELEASES, RELEASED_SHORT, REQUIREMENTS, SPOTS, TITLE, VERSION,
 } from '../data/site';
 
-const groups = [
-	{ id: 'ai', heading: 'What the AI does', features: AI_FEATURES },
-	{ id: 'hand', heading: 'What you fine-tune', features: HAND_FEATURES },
-];
+const columns = [
+	{ kind: 'ai', heading: 'What the AI does' },
+	{ kind: 'hand', heading: 'What you fine-tune' },
+] as const;
+const number = (id: string) => SPOTS.findIndex((s) => s.id === id) + 1;
 
 const structuredData = {
 	'@type': 'SoftwareApplication',
@@ -35,47 +35,65 @@ const structuredData = {
 		<p class="lede">{LEDE}</p>
 		<div class="cta">
 			<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
-			<small>Version {VERSION}, released {RELEASED}. <Out href={RELEASES}>What's new</Out><br />Free and open source. {REQUIREMENTS}.<br />{SETUP} <code>{SETUP_CMD}</code>.<br />{NOT_NOTARIZED}</small>
+			<p class="meta">v{VERSION}, {RELEASED_SHORT} · {REQUIREMENTS} · <Out href={RELEASES}>What's new</Out> · <a href="#faq">First launch help</a></p>
 		</div>
-		<figure class="shot">
-			<div class="pins">
-				{PINS.map((p) => <span class={`pin pin-${p.n}`} aria-hidden="true">{p.n}</span>)}
-				<Picture
-					src={editor}
-					formats={['avif', 'webp']}
-					widths={[640, 1280, 1920]}
-					sizes="(max-width: 1344px) calc(100vw - 64px), 1280px"
-					alt="The editor: preview with captions and a camera bubble, a timeline of clips, layouts and titles, and the Ask Claude box under it"
-					loading="eager"
-					fetchpriority="high"
-				/>
-			</div>
-			<figcaption>
-				<ol class="key">
-					{PINS.map((p) => <li><span class="n" aria-hidden="true">{p.n}</span><span><b>{p.title}</b>{p.body}</span></li>)}
-				</ol>
-				<p class="ba">The recording above: {RECORDED} recorded, {EDITED} edited.</p>
-			</figcaption>
+		<figure class="map" id="features" data-map>
+			<Picture
+				src={editor}
+				formats={['avif', 'webp']}
+				widths={[640, 1280, 1400]}
+				sizes="(max-width: 1344px) calc(100vw - 64px), 1280px"
+				alt="The editor on a real recording: the preview with captions and a lower third, the timeline, the inspector and the Ask Claude box"
+				loading="eager"
+				fetchpriority="high"
+			/>
+			<video class="map-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-map-video></video>
+			{SPOTS.map((s, i) => <span class={`spot spot-${s.id} ${s.kind}`} data-spot={s.id} data-n={i + 1} aria-hidden="true"></span>)}
+			<div class="tip" aria-hidden="true" data-tip><b></b><span></span></div>
 		</figure>
+		<p class="map-hint">Hover or tap a feature to watch it in the app.</p>
+		<div class="flist">
+			{columns.map((c) => (
+				<div>
+					<h2 class="flist-h">{c.heading}</h2>
+					<ul>
+						{SPOTS.filter((s) => s.kind === c.kind).map((s) => (
+							<li class={c.kind}>
+								<button type="button" aria-pressed="false" data-spot={s.id}>
+									<span class="n" aria-hidden="true">{number(s.id)}</span>
+									<span><b>{s.title}</b><span class="d">{s.body}</span></span>
+								</button>
+							</li>
+						))}
+						{MORE.filter((s) => s.kind === c.kind).map((s) => (
+							<li><span class="n" aria-hidden="true"></span><span><b>{s.title}</b><span class="d">{s.body}</span></span></li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
 	</section>
 
-	<div class="wrap" id="features">
-		{groups.map((g) => (
-			<section class="group" aria-labelledby={`${g.id}-h`}>
-				<h2 class="sec" id={`${g.id}-h`}>{g.heading}</h2>
-				{g.features.map((f) => (
-					<div class="row" id={f.id}>
-						<div>
-							<h3>{f.title}</h3>
-							<p>{f.body}</p>
-							<p class="hand"><b>By hand:</b> {f.hand}</p>
-						</div>
-						<Clip name={f.video} width={f.width} height={f.height} alt={f.alt} />
-					</div>
-				))}
-			</section>
-		))}
-	</div>
+	<section class="wrap try" id="try" aria-labelledby="try-h">
+		<h2 class="sec" id="try-h">Try it on a real recording</h2>
+		<p>The publish-demo recording, drawn as its timeline from its own plan.json. Click what you'd ask for.</p>
+		<div class="demo" data-demo>
+			<p class="demo-top"><b>publish-demo</b><span aria-live="polite">1:18.5 recorded → <b data-demo-length>1:18.5</b></span></p>
+			<div class="tracks">
+				<span>Clips</span>
+				<div class="lane">{DEMO_SEGMENTS.map(([a, b, k]) => <i class={`seg ${k}`} data-a={a} data-b={b}></i>)}</div>
+				<span>Captions</span>
+				<div class="lane">{DEMO_SEGMENTS.filter(([, , k]) => k === 'keep').map(([a, b]) => <i class="cap" data-a={a} data-b={b}></i>)}</div>
+				<span>Titles</span>
+				<div class="lane">{DEMO_TITLES.map(([a, b, t]) => <i class="ttl" data-a={a} data-b={b} title={t}></i>)}</div>
+			</div>
+			<div class="asks">
+				<span>Ask:</span>
+				{DEMO_ASKS.map((x) => <button type="button" class="ask" aria-pressed="false" data-ask={x.id}>{x.label}</button>)}
+				<button type="button" class="reset" data-demo-reset>Start over</button>
+			</div>
+		</div>
+	</section>
 
 	<section class="band" id="plan" aria-labelledby="plan-h">
 		<div class="wrap row">
@@ -141,11 +159,13 @@ const structuredData = {
 	</section>
 
 	<section class="wrap end" aria-labelledby="end-h">
-		<div>
-			<h2 id="end-h">Record your next demo and let it make the first cut</h2>
-			<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
-			<p class="note">{NOT_NOTARIZED}</p>
-		</div>
-		<Clip name="hero" width={640} height={360} alt={AI_FEATURES[0].alt} />
+		<h2 id="end-h">Record your next demo and let it make the first cut</h2>
+		<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
+		<p class="meta">v{VERSION} · {REQUIREMENTS} · <a href="#faq">First launch help</a></p>
 	</section>
 </Base>
+
+<script>
+	import '../scripts/feature-map.js';
+	import '../scripts/demo-timeline.js';
+</script>

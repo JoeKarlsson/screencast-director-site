@@ -2,7 +2,7 @@
 
 [![Site](https://github.com/JoeKarlsson/screencast-director-site/actions/workflows/site.yml/badge.svg)](https://github.com/JoeKarlsson/screencast-director-site/actions/workflows/site.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![The Screencast Director landing page: the headline over the editor screenshot with three numbered pins](social-preview.png)
+![The Screencast Director landing page: the headline beside the editor screenshot](social-preview.png)
 
 The landing page for [Screencast Director](https://github.com/JoeKarlsson/screencast-director), a free, open-source AI video editor for Mac screen recordings.
 
