@@ -35,7 +35,7 @@ const structuredData = {
 		<p class="lede">{LEDE}</p>
 		<div class="cta">
 			<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
-			<p class="meta">v{VERSION}, {RELEASED_SHORT} · {REQUIREMENTS} · <Out href={RELEASES}>What's new</Out> · <a href="#faq">First launch help</a></p>
+			<p class="meta">v{VERSION}, {RELEASED_SHORT}<span class="sep" aria-hidden="true"></span>{REQUIREMENTS}<span class="sep" aria-hidden="true"></span><Out href={RELEASES}>What's new</Out><span class="sep" aria-hidden="true"></span><a href="#faq">First launch help</a></p>
 		</div>
 		<figure class="map" id="features" data-map>
 			<Picture
@@ -51,7 +51,7 @@ const structuredData = {
 			{SPOTS.map((s, i) => <span class={`spot spot-${s.id} ${s.kind}`} data-spot={s.id} data-n={i + 1} aria-hidden="true"></span>)}
 			<div class="tip" aria-hidden="true" data-tip><b></b><span></span></div>
 		</figure>
-		<p class="map-hint">Hover or tap a feature to watch it in the app.</p>
+		<p class="map-hint" data-map-hint>Hover or tap a feature to watch it in the app.</p>
 		<div class="flist">
 			{columns.map((c) => (
 				<div>
@@ -59,7 +59,7 @@ const structuredData = {
 					<ul>
 						{SPOTS.filter((s) => s.kind === c.kind).map((s) => (
 							<li class={c.kind}>
-								<button type="button" aria-pressed="false" data-spot={s.id}>
+								<button type="button" data-spot={s.id}>
 									<span class="n" aria-hidden="true">{number(s.id)}</span>
 									<span><b>{s.title}</b><span class="d">{s.body}</span></span>
 								</button>
@@ -76,7 +76,7 @@ const structuredData = {
 
 	<section class="wrap try" id="try" aria-labelledby="try-h">
 		<h2 class="sec" id="try-h">Try it on a real recording</h2>
-		<p>The publish-demo recording, drawn as its timeline from its own plan.json. Click what you'd ask for.</p>
+		<p>The publish-demo recording, drawn as its timeline from its own plan.json. Tap or click what you'd ask for.</p>
 		<div class="demo" data-demo>
 			<p class="demo-top"><b>publish-demo</b><span aria-live="polite">1:18.5 recorded → <b data-demo-length>1:18.5</b></span></p>
 			<div class="tracks">
@@ -161,7 +161,7 @@ const structuredData = {
 	<section class="wrap end" aria-labelledby="end-h">
 		<h2 id="end-h">Record your next demo and let it make the first cut</h2>
 		<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
-		<p class="meta">v{VERSION} · {REQUIREMENTS} · <a href="#faq">First launch help</a></p>
+		<p class="meta">v{VERSION}<span class="sep" aria-hidden="true"></span>{REQUIREMENTS}<span class="sep" aria-hidden="true"></span><a href="#faq">First launch help</a></p>
 	</section>
 </Base>
 

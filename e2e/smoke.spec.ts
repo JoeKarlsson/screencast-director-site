@@ -66,14 +66,14 @@ test('hovering a feature lights its area and plays its clip of the app', async (
 	const row = page.locator('.flist button[data-spot="camera"]');
 	if (isMobile) await row.tap();
 	else await row.hover();
-	await expect(row).toHaveAttribute('aria-pressed', 'true');
+	await expect(row).toHaveAttribute('aria-current', 'true');
 	await expect(page.locator('.spot-camera')).toHaveClass(/\bon\b/);
 	const video = page.locator('[data-map-video]');
 	await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
 	// Playwright's WebKit can't play H.264
 	if (browserName !== 'webkit') await expect(video).toHaveClass(/\bon\b/);
 	await page.keyboard.press('Escape');
-	await expect(row).toHaveAttribute('aria-pressed', 'false');
+	await expect(row).not.toHaveAttribute('aria-current');
 	expect(errors).toEqual([]);
 });
 

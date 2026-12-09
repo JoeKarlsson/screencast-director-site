@@ -1,5 +1,5 @@
 // The publish-demo timeline under "Try it on a real recording": each ask toggles part of the real
-// edit, and the clips, captions and titles slide to their new places while the length counts down.
+// edit, and the clips, captions and titles slide to their new places and the length updates.
 
 const demo = document.querySelector('[data-demo]');
 if (demo) {
@@ -33,9 +33,9 @@ if (demo) {
 		return t;
 	}
 
+	// Each bar spans the whole lane and is clipped to its range, so moving it never re-lays out the page
 	const place = (el, from, to) => {
-		el.style.left = `${(from / widest) * 100}%`;
-		el.style.width = `${((to - from) / widest) * 100}%`;
+		el.style.clipPath = `inset(0 ${100 - (to / widest) * 100}% 0 ${(from / widest) * 100}% round 4px)`;
 	};
 
 	function layout() {

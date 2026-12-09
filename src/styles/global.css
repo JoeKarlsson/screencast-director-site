@@ -220,6 +220,14 @@ h1 {
 	font-size: 15px;
 	margin: 0;
 }
+.sep {
+	display: inline-block;
+	width: 1px;
+	height: 0.9em;
+	background: #bbbbbb;
+	margin: 0 10px;
+	vertical-align: -0.1em;
+}
 
 /* Feature map: areas of the editor screenshot that play a clip of the app (src/scripts/feature-map.js) */
 .map {
@@ -238,11 +246,12 @@ h1 {
 	width: 100%;
 	height: 100%;
 	opacity: 0;
-	transition: opacity 0.2s ease-out;
+	transition: opacity 0.15s cubic-bezier(0.3, 0, 0.6, 0.6);
 	pointer-events: none;
 }
 .map-video.on {
 	opacity: 1;
+	transition: opacity 0.2s ease-out;
 }
 .spot {
 	position: absolute;
@@ -336,6 +345,10 @@ h1 {
 	opacity: 1;
 	transform: none;
 }
+/* A note vanishes at once; only opening animates */
+.tip:not(.on) {
+	transition-duration: 0s;
+}
 .tip b {
 	display: block;
 }
@@ -391,7 +404,7 @@ h1 {
 	outline: 3px solid var(--blue);
 	outline-offset: 3px;
 }
-.flist li button[aria-pressed='true'] b {
+.flist li button[aria-current='true'] b {
 	color: var(--blue);
 }
 .flist .n {
@@ -471,10 +484,9 @@ h1 {
 .cap,
 .ttl {
 	position: absolute;
-	top: 3px;
-	bottom: 3px;
-	border-radius: 4px;
-	transition: left 0.4s ease-out, width 0.4s ease-out, opacity 0.2s ease-out;
+	inset: 3px 0;
+	clip-path: inset(0 100% 0 0);
+	transition: clip-path 0.3s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease-out;
 }
 .seg.keep {
 	background: #3d6ee8;
@@ -483,7 +495,7 @@ h1 {
 	background: #8a8d96;
 }
 .seg.cut {
-	background: repeating-linear-gradient(45deg, #3a3b40 0 6px, #2f3034 6px 12px);
+	background: repeating-linear-gradient(45deg, #4a4b50 0 6px, #2f3034 6px 12px);
 }
 .cap {
 	background: #e0a43a;
@@ -522,14 +534,21 @@ h1 {
 	border: 1px solid #55565b;
 	border-radius: 8px;
 	padding: 8px 12px;
-	transition: background-color 0.15s ease-out;
+	transition: background-color 0.15s ease-out, transform 0.1s ease-out;
+}
+.ask:active {
+	transform: scale(0.97);
+	transition-duration: 0.06s;
 }
 .ask:hover {
 	background: #3a3b40;
 }
 .ask[aria-pressed='true'] {
 	background: var(--blue);
-	border-color: var(--blue);
+	border-color: #fff;
+}
+.ask[aria-pressed='true']::before {
+	content: '✓ ';
 }
 .reset {
 	background: none;
@@ -549,6 +568,9 @@ h1 {
 	.tip,
 	.map-video {
 		transition: none;
+	}
+	.ask:active {
+		transform: none;
 	}
 }
 
@@ -758,9 +780,25 @@ pre {
 	.tracks {
 		grid-template-columns: 64px minmax(0, 1fr);
 	}
-	/* The row the visitor tapped already shows the same text, and the note would cover the clip */
+	/* The note would cover the clip; the caption under the map names it instead */
 	.tip {
 		display: none;
+	}
+	/* The map stays in view while the list scrolls under it */
+	.map {
+		position: sticky;
+		top: 8px;
+		z-index: 3;
+	}
+	/* Touch targets of at least 44px, centered on each area, without moving its outline */
+	.spot::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		translate: -50% -50%;
+		width: max(100%, 44px);
+		height: max(100%, 44px);
 	}
 	.faq dl {
 		grid-template-columns: minmax(0, 1fr);
