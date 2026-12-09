@@ -47,7 +47,7 @@ Both fonts are self-hosted latin subsets in `src/assets/fonts/`, hashed by Vite,
 - Spacing scale: `--s1` 0.5rem, `--s2` 1rem, `--s3` 1.5rem, `--s4` 2.5rem, `--s5` 3.5rem, `--s6` 4.5rem, `--s7` 6rem.
 - Feature rows: text and video side by side, `5fr / 7fr`, 56px gap. The closing section: `5fr / 6fr`.
 - Body sizes are in rem, so a larger default font in the browser's settings scales the page. The body fills the window height so the footer sits at the bottom of a short page (the 404).
-- Order: header, hero (h1, lede, Download, a note with the requirements, release notes link, first-launch setup and the not-notarized step, then the pinned editor screenshot and its key), "What the AI does", "What you fine-tune", the black plan band, privacy, comparison table, closing Download, footer.
+- Order: header, hero (h1, lede, Download, a note with the requirements, release notes link, first-launch setup and the not-notarized step, then the pinned editor screenshot and its key), "What the AI does", "What you fine-tune", the black plan band, privacy, comparison table, Questions (FAQ), "Found a bug? Want to help?", closing Download, footer.
 
 ## Responsive behavior
 
@@ -80,7 +80,13 @@ At 320 and 390px nothing scrolls sideways (`e2e/smoke.spec.ts` checks both). Pin
 
 **Pin** (`.pin`, `.pin-1` to `.pin-3`): blue circle with a white number, positioned in percent of `src/assets/editor.png` (the preview, the Words row of the timeline, the Ask box). Positions live in CSS classes because the CSP forbids inline styles.
 
-**Feature video** (`src/components/Clip.astro`): muted, looping, with native controls and a JPG poster; plays only while on screen (`src/scripts/videos.js`).
+**Feature video** (`src/components/Clip.astro`): muted, looping, with native controls and a WebP poster made from `src/assets/media/<clip>.jpg` at build time; plays only while on screen (`src/scripts/videos.js`).
+
+**FAQ** (`.faq`): a `<dl>` in two columns (one under 860px); questions bold at 1.1875rem, answers body text at most 62ch. Answers come from the app's README and privacy doc (`FAQ` in `src/data/site.ts`).
+
+**Contribute** (`.contribute`): a sentence and three plain links (Issues, CONTRIBUTING.md, the source).
+
+**Release line**: under the hero button, "Version X, released <date>. What's new", both read from GitHub's latest release at build time.
 
 **Comparison table**: plain rows split by 1px rules, Screencast Director's row tinted blue, the tool-name column sticky so it stays in view while a phone scrolls the table sideways, data from `src/data/compare.json` with a dated sources list in a `<details>`.
 
@@ -108,6 +114,7 @@ At 320 and 390px nothing scrolls sideways (`e2e/smoke.spec.ts` checks both). Pin
 
 ## Known gaps
 
-- The editor screenshot (`src/assets/editor.png`, also on the share card) still shows "Talking Rule" in a recording name and a clip label; it needs recapturing.
+- The editor screenshot (`src/assets/editor.png`, also on the share card) and the timeline clip (`public/media/ui-timeline.mp4` and its poster) still show "Talking Rule" or "the talking rule" in a recording name or a clip label; they need recapturing.
+- Headless Chromium draws a loading ring over a poster until the video loads; not checked in Firefox or Safari.
 - Disabled button state: not styled (the page has no disabled buttons).
 - No dark mode: the page declares `color-scheme: only light`.

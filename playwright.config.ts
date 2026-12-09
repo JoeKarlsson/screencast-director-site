@@ -11,7 +11,7 @@ export default defineConfig({
 	forbidOnly: !!process.env.CI,
 	reporter: process.env.CI ? 'github' : 'list',
 	use: {
-		baseURL: `http://localhost:${port}/screencast-director-site/`,
+		baseURL: `http://localhost:${port}/`,
 		trace: 'retain-on-failure',
 		launchOptions: process.env.CHROME ? { executablePath: process.env.CHROME } : {},
 	},
@@ -25,7 +25,7 @@ export default defineConfig({
 		// --ignore-lock keeps it in the foreground: Astro 7 otherwise hands off to (or
 		// backgrounds) a preview already running for this project
 		command: `npm run preview -- --port ${port} --ignore-lock`,
-		url: `http://localhost:${port}/screencast-director-site/`,
+		url: `http://localhost:${port}/`,
 		reuseExistingServer: false,
 		timeout: 60_000,
 	},

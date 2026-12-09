@@ -1,5 +1,5 @@
 ---
-import { home } from '../data/home';
+import { getImage } from 'astro:assets';
 // A screen recording from the app's docs, as a muted looping video with its first frame as the poster.
 interface Props {
 	name: string;
@@ -8,7 +8,12 @@ interface Props {
 	alt: string;
 }
 const { name, width, height, alt } = Astro.props;
+const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/media/*.jpg', { eager: true });
+const source = posters[`../assets/media/${name}.jpg`];
+if (!source) throw new Error(`No poster for clip "${name}" in src/assets/media/`);
+// WebP, because Safari ignores loading="lazy" on video and fetches every poster up front
+const poster = await getImage({ src: source.default, format: 'webp', quality: 80 });
 ---
-<video data-loop muted loop playsinline controls preload="none" loading="lazy" width={width} height={height} poster={`${home}media/${name}.jpg`} aria-label={alt}>
-	<source src={`${home}media/${name}.mp4`} type="video/mp4" />
+<video data-loop muted loop playsinline controls preload="none" loading="lazy" width={width} height={height} poster={poster.src} aria-label={alt}>
+	<source src={`/media/${name}.mp4`} type="video/mp4" />
 </video>

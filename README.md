@@ -6,7 +6,7 @@
 
 The landing page for [Screencast Director](https://github.com/JoeKarlsson/screencast-director), a free, open-source AI video editor for Mac screen recordings.
 
-[Visit the site](https://joekarlsson.github.io/screencast-director-site/) · [The app](https://github.com/JoeKarlsson/screencast-director)
+[Visit the site](https://screencast.joekarlsson.com/) · [The app](https://github.com/JoeKarlsson/screencast-director)
 
 ## Quick start
 

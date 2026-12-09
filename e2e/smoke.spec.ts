@@ -41,9 +41,9 @@ test('every Download button downloads the newest release zip', async ({ page }) 
 test('the link preview tags name an image that exists', async ({ page, request }) => {
 	await page.goto('./');
 	const image = await page.locator('meta[property="og:image"]').getAttribute('content');
-	expect(image).toMatch(/\/screencast-director-site\/og\.png$/);
+	expect(image).toBe('https://screencast.joekarlsson.com/og.png');
 	// The live URL isn't served here: fetch the same path from the local preview
-	const local = await request.get(new URL(image!).pathname.replace('/screencast-director-site/', './'));
+	const local = await request.get(new URL(image!).pathname);
 	expect(local.status()).toBe(200);
 	expect(local.headers()['content-type']).toContain('image/png');
 });

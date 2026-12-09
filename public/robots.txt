@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joekarlsson.github.io/screencast-director-site/sitemap.xml
+Sitemap: https://screencast.joekarlsson.com/sitemap.xml

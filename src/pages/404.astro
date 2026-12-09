@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { DOWNLOAD } from '../data/site';
-import { home } from '../data/home';
 ---
-<Base title="Page not found | Screencast Director" description="This page doesn't exist." noindex>
+<Base title="Page not found | Screencast Director" description="This page doesn't exist." noindex notFound>
 	<section class="wrap hero">
 		<h1>This page doesn't exist</h1>
-		<p class="lede">The site is one page. Start from <a href={home}>the home page</a>, or get the app.</p>
-		<div class="cta"><a class="btn" href={DOWNLOAD}>Download for Mac</a></div>
+		<p class="lede">The site is one page. Start from <a href="/">the home page</a>, or get the app.</p>
+		<div class="cta"><a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a></div>
 	</section>
 </Base>

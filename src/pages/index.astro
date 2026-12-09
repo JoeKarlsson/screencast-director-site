@@ -6,7 +6,7 @@ import editor from '../assets/editor.png';
 import compare from '../data/compare.json';
 import {
 	AI_FEATURES, CLI_CODE, CLI_DOCS, DESCRIPTION, DOWNLOAD, EDITED, GH, HAND_FEATURES, HEADLINE, LEDE, NOT_NOTARIZED,
-	PINS, PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RECORDED, RELEASES, REQUIREMENTS, SETUP, SETUP_CMD, TITLE, VERSION,
+	PINS, PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RECORDED, RELEASES, RELEASED, REQUIREMENTS, SETUP, SETUP_CMD, TITLE, VERSION, FAQ, ISSUES, CONTRIBUTING,
 } from '../data/site';
 
 const groups = [
@@ -33,8 +33,8 @@ const structuredData = {
 		<h1>{HEADLINE}</h1>
 		<p class="lede">{LEDE}</p>
 		<div class="cta">
-			<a class="btn" href={DOWNLOAD}>Download for Mac</a>
-			<small>Free and open source. {REQUIREMENTS}. <a href={RELEASES}>Release notes</a><br />{SETUP} <code>{SETUP_CMD}</code>.<br />{NOT_NOTARIZED}</small>
+			<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
+			<small>Version {VERSION}, released {RELEASED}. <a href={RELEASES}>What's new</a><br />Free and open source. {REQUIREMENTS}.<br />{SETUP} <code>{SETUP_CMD}</code>.<br />{NOT_NOTARIZED}</small>
 		</div>
 		<figure class="shot">
 			<div class="pins">
@@ -122,10 +122,27 @@ const structuredData = {
 		</details>
 	</section>
 
+	<section class="wrap faq" id="faq" aria-labelledby="faq-h">
+		<h2 class="sec" id="faq-h">Questions</h2>
+		<dl>
+			{FAQ.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+		</dl>
+	</section>
+
+	<section class="wrap contribute" id="contribute" aria-labelledby="contribute-h">
+		<h2 class="sec" id="contribute-h">Found a bug? Want to help?</h2>
+		<p>Bugs and feature requests go to GitHub Issues. The contributing guide covers building it from source and sending a change.</p>
+		<ul class="links">
+			<li><a href={ISSUES}>Report a bug or ask for a feature</a></li>
+			<li><a href={CONTRIBUTING}>The contributing guide</a></li>
+			<li><a href={GH}>The source on GitHub</a></li>
+		</ul>
+	</section>
+
 	<section class="wrap end" aria-labelledby="end-h">
 		<div>
 			<h2 id="end-h">Record your next demo and let it make the first cut</h2>
-			<a class="btn" href={DOWNLOAD}>Download for Mac</a>
+			<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
 			<p class="note">{NOT_NOTARIZED}</p>
 		</div>
 		<Clip name="hero" width={640} height={360} alt={AI_FEATURES[0].alt} />

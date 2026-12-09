@@ -2,24 +2,25 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { CHANGELOG, DOCS, DOWNLOAD, GH, JOE, LICENSE, PRIVACY, VERSION } from '../data/site';
-import { home } from '../data/home';
 import hostGrotesk from '../assets/fonts/host-grotesk-latin.woff2?url';
 
 interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
+	/** The 404 page: analytics reports it as a 404 */
+	notFound?: boolean;
 	/** JSON-LD for the page, without @context */
 	structuredData?: Record<string, unknown>;
 }
-const { title, description, noindex = false, structuredData } = Astro.props;
+const { title, description, noindex = false, notFound = false, structuredData } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL(`${home}og.png`, Astro.site).href;
+const image = new URL(`/og.png`, Astro.site).href;
 const imageAlt = 'Screencast Director: the editor with its timeline and the Ask Claude box';
 // The policy rides in a meta tag, so it can't carry frame-ancestors or report-uri (GitHub Pages sets no headers)
 const CSP = [
 	"default-src 'self'",
-	"script-src 'self'",
+	"script-src 'self' https://plausible.joekarlsson.io",
 	"style-src 'self'",
 	"img-src 'self' data:",
 	"media-src 'self'",
@@ -27,10 +28,12 @@ const CSP = [
 	"base-uri 'none'",
 	"form-action 'none'",
 	"object-src 'none'",
+	// Self-hosted Plausible (src/scripts/analytics.js)
+	"connect-src 'self' https://plausible.joekarlsson.io",
 ].join('; ');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page={notFound ? 'not-found' : undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,11 +44,11 @@ const CSP = [
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 		<meta name="author" content="Joe Karlsson" />
-		<link rel="icon" href={`${home}favicon.svg`} type="image/svg+xml" />
-		<link rel="icon" href={`${home}favicon-32.png`} type="image/png" sizes="32x32" />
-		<link rel="apple-touch-icon" href={`${home}apple-touch-icon.png`} />
-		<link rel="manifest" href={`${home}site.webmanifest`} />
-		<link rel="sitemap" href={`${home}sitemap.xml`} />
+		<link rel="icon" href={`/favicon.svg`} type="image/svg+xml" />
+		<link rel="icon" href={`/favicon-32.png`} type="image/png" sizes="32x32" />
+		<link rel="apple-touch-icon" href={`/apple-touch-icon.png`} />
+		<link rel="manifest" href={`/site.webmanifest`} />
+		<link rel="sitemap" href={`/sitemap.xml`} />
 		<meta name="color-scheme" content="only light" />
 		<meta name="darkreader-lock" />
 		<meta name="theme-color" content="#ffffff" />
@@ -71,26 +74,26 @@ const CSP = [
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
 		<header class="wrap bar">
-			<a class="brand" href={home}><Logo />Screencast Director</a>
+			<a class="brand" href="/"><Logo />Screencast Director</a>
 			<nav aria-label="Main">
-				<a href={`${home}#features`}>Features</a>
-				<a href={`${home}#compare`}>Compare</a>
+				<a href={`/#features`}>Features</a>
+				<a href={`/#compare`}>Compare</a>
 				<a href={DOCS}>Docs</a>
 				<a href={GH}>GitHub</a>
 			</nav>
-			<a class="btn small" href={DOWNLOAD}>Download</a>
+			<a class="btn small plausible-event-name=Download" href={DOWNLOAD}>Download</a>
 		</header>
 		<main id="main">
 			<slot />
 		</main>
 		<footer class="foot">
 			<div>
-				<a class="brand" href={home}><Logo />Screencast Director</a>
+				<a class="brand" href="/"><Logo />Screencast Director</a>
 				<p>Free and open source under the MIT license. Version {VERSION}.</p>
 			</div>
 			<nav aria-label="Footer">
 				<ul>
-					<li><a href={DOWNLOAD}>Download</a></li>
+					<li><a class="plausible-event-name=Download" href={DOWNLOAD}>Download</a></li>
 					<li><a href={GH}>GitHub</a></li>
 					<li><a href={DOCS}>Docs</a></li>
 					<li><a href={PRIVACY}>Privacy</a></li>
@@ -101,6 +104,7 @@ const CSP = [
 			<p>Made by <a href={JOE}>Joe Karlsson</a>.</p>
 		</footer>
 		<script>
+			import '../scripts/analytics.js';
 			import '../scripts/videos.js';
 		</script>
 	</body>

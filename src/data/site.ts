@@ -17,7 +17,12 @@ const latest = await fetch('https://api.github.com/repos/JoeKarlsson/screencast-
 	headers: { Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) },
 });
 if (!latest.ok) throw new Error(`Couldn't read the latest Screencast Director release: GitHub answered ${latest.status}`);
-export const VERSION: string = (await latest.json()).tag_name.replace(/^v/, '');
+const release: { tag_name: string; published_at: string } = await latest.json();
+export const VERSION = release.tag_name.replace(/^v/, '');
+export const RELEASED = new Date(release.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+export const ISSUES = `${GH}/issues/new`;
+export const CONTRIBUTING = `${GH}/blob/main/CONTRIBUTING.md`;
+export const BUILD_FROM_SOURCE = `${GH}#build-from-source`;
 export const REQUIREMENTS = 'Apple silicon, macOS 15 or later';
 export const SETUP = 'On first launch, Getting Started walks you through permissions, a Whisper model and';
 export const SETUP_CMD = 'brew install whisper-cpp ffmpeg';
@@ -128,4 +133,14 @@ director gif ~/Movies/Screencast\\ Director/publish-demo --from 10 --to 18`;
 
 export const PRIVACY_TITLE = 'It stays on your Mac';
 export const PRIVACY_BODY =
-	"Speech is transcribed on your Mac with whisper.cpp. There's no account, no analytics and no update check. The input log notes that a key was pressed, never what you typed. Your transcript only goes to the AI provider you picked, and the privacy page lists every network call the app can make.";
+	"Speech is transcribed on your Mac with whisper.cpp. The app has no account, no analytics and no update check. The input log notes that a key was pressed, never what you typed. Your transcript only goes to the AI provider you picked, and the privacy page lists every network call the app can make.";
+
+// Every answer comes from the app's README or docs/privacy.md
+export const FAQ: { q: string; a: string }[] = [
+	{ q: 'Is it really free?', a: "Yes. It's open source under the MIT license, with no paid version and no account." },
+	{ q: 'Do I need to pay for an AI service?', a: 'No. Recording, the drafted edit, transcription and export all run on your Mac without one. Asking for edits is optional: it uses your Claude Code login, an Anthropic API key, or any OpenAI-compatible endpoint, including a local Ollama model.' },
+	{ q: 'Which Macs does it run on?', a: 'Macs with Apple silicon on macOS 15 or later. There are no Intel, Windows or Linux builds.' },
+	{ q: 'Why does macOS block the first launch?', a: "The app isn't notarized by Apple yet. Click Done, then open System Settings, Privacy & Security and click Open Anyway. You only do this once. A copy you build from source doesn't need it." },
+	{ q: 'How do I update?', a: "The app doesn't check for updates. Download the new zip from this page or GitHub Releases and replace the app in Applications. Your projects stay where they are." },
+	{ q: 'Where do my recordings go?', a: 'Each recording is a folder in ~/Movies/Screencast Director, unless you pick another folder in Settings. The edit is a plan.json in that folder.' },
+];

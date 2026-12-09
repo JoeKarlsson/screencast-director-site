@@ -1,6 +1,6 @@
 # screencast-director-site
 
-The landing page for [Screencast Director](https://github.com/JoeKarlsson/screencast-director). Astro, static, deployed to GitHub Pages under `/screencast-director-site/`.
+The landing page for [Screencast Director](https://github.com/JoeKarlsson/screencast-director). Astro, static, deployed to GitHub Pages at screencast.joekarlsson.com (`public/CNAME`).
 
 Read DESIGN.md before any visual change; update it in the same commit. DECISIONS.md holds Joe's design verdicts and outranks it.
 

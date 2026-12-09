@@ -1,10 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// A GitHub Pages project site until the domain is picked; then `site` becomes that domain and `base` goes.
 export default defineConfig({
-	site: 'https://joekarlsson.github.io',
-	base: '/screencast-director-site',
+	site: 'https://screencast.joekarlsson.com',
 	trailingSlash: 'always',
 	build: {
 		format: 'directory',
