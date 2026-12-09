@@ -15,3 +15,9 @@ Joe's verdicts on the site's design, newest last. These outrank DESIGN.md.
 
 - **Approved: R1**, "Your screen recording, edited by AI before you open the timeline": the real editor screenshot with three numbered pins (the draft, the timeline, the Ask box), features split into "What the AI does" and "What you fine-tune".
 - **Logo: L2**, three timeline clips with a four-point spark beside them (picked over the chat bubble, the talking clip and the spark playhead).
+
+## 2026-12-09: launch scope
+
+- **Add now:** an FAQ, the version and release date beside Download, and a "report a bug or contribute" block, all from facts the app's docs already state. A demo or before-and-after video comes after the tour re-record.
+- **Domain:** screencast.joekarlsson.com.
+- **Public repo:** paraphrase Joe's quotes here rather than quote profanity; the clips showing his face and room stay.
