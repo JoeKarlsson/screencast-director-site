@@ -12,7 +12,12 @@ export const LICENSE = `${GH}/blob/main/LICENSE`;
 export const PLAN_FORMAT = `${GH}/blob/main/docs/plan-format.md`;
 export const CLI_DOCS = `${GH}/blob/main/docs/cli.md`;
 export const JOE = 'https://www.joekarlsson.com';
-export const VERSION = '0.3.0';
+// The version the Download button serves, read at build time so the footer and JSON-LD never lag a release
+const latest = await fetch('https://api.github.com/repos/JoeKarlsson/screencast-director/releases/latest', {
+	headers: { Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) },
+});
+if (!latest.ok) throw new Error(`Couldn't read the latest Screencast Director release: GitHub answered ${latest.status}`);
+export const VERSION: string = (await latest.json()).tag_name.replace(/^v/, '');
 export const REQUIREMENTS = 'Apple silicon, macOS 15 or later';
 export const SETUP = 'On first launch, Getting Started walks you through permissions, a Whisper model and';
 export const SETUP_CMD = 'brew install whisper-cpp ffmpeg';
