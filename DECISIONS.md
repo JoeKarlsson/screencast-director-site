@@ -21,3 +21,11 @@ Joe's verdicts on the site's design, newest last. These outrank DESIGN.md.
 - **Add now:** an FAQ, the version and release date beside Download, and a "report a bug or contribute" block, all from facts the app's docs already state. A demo or before-and-after video comes after the tour re-record.
 - **Domain:** screencast.joekarlsson.com.
 - **Public repo:** paraphrase Joe's quotes here rather than quote profanity; the clips showing his face and room stay.
+
+## 2026-12-09: review of the built page
+
+- **Hero note is messy:** the four lines under Download (version, requirements, setup, notarization) are too much up front.
+- **"What the AI does" doesn't work:** big videos with paragraphs beside them. Wants a more concise list of features.
+- **Too much text up front.**
+- **Editor screenshot is out of date**, and the pins do nothing on hover. Wants the page more interactive; it reads flat.
+- **Links that leave the page open in a new tab** (GitHub, docs, sources, anything off-site). Download stays in place: it downloads a file.

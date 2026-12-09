@@ -38,6 +38,14 @@ test('every Download button downloads the newest release zip', async ({ page }) 
 	for (const href of hrefs) expect(href).toBe('https://github.com/JoeKarlsson/screencast-director/releases/latest/download/Screencast-Director.zip');
 });
 
+test('every link that leaves the page opens in a new tab, except Download', async ({ page }) => {
+	await page.goto('./');
+	const offsite = await page.locator('a[href^="http"]').evaluateAll((links) =>
+		links.filter((a) => !a.href.endsWith('/Screencast-Director.zip')).map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel })));
+	expect(offsite.length).toBeGreaterThan(10);
+	expect(offsite.filter((l) => l.target !== '_blank' || !l.rel.includes('noopener'))).toEqual([]);
+});
+
 test('the link preview tags name an image that exists', async ({ page, request }) => {
 	await page.goto('./');
 	const image = await page.locator('meta[property="og:image"]').getAttribute('content');

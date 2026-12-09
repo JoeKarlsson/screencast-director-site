@@ -1,4 +1,5 @@
 ---
+import Out from '../components/Out.astro';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Clip from '../components/Clip.astro';
@@ -34,7 +35,7 @@ const structuredData = {
 		<p class="lede">{LEDE}</p>
 		<div class="cta">
 			<a class="btn plausible-event-name=Download" href={DOWNLOAD}>Download for Mac</a>
-			<small>Version {VERSION}, released {RELEASED}. <a href={RELEASES}>What's new</a><br />Free and open source. {REQUIREMENTS}.<br />{SETUP} <code>{SETUP_CMD}</code>.<br />{NOT_NOTARIZED}</small>
+			<small>Version {VERSION}, released {RELEASED}. <Out href={RELEASES}>What's new</Out><br />Free and open source. {REQUIREMENTS}.<br />{SETUP} <code>{SETUP_CMD}</code>.<br />{NOT_NOTARIZED}</small>
 		</div>
 		<figure class="shot">
 			<div class="pins">
@@ -82,8 +83,8 @@ const structuredData = {
 				<h2 class="sec" id="plan-h">{PLAN_TITLE}</h2>
 				<p>{PLAN_BODY}</p>
 				<ul class="links">
-					<li><a href={PLAN_FORMAT}>The plan format</a></li>
-					<li><a href={CLI_DOCS}>The CLI</a></li>
+					<li><Out href={PLAN_FORMAT}>The plan format</Out></li>
+					<li><Out href={CLI_DOCS}>The CLI</Out></li>
 				</ul>
 			</div>
 			<pre tabindex="0" aria-label="director CLI examples"><code>{CLI_CODE}</code></pre>
@@ -92,7 +93,7 @@ const structuredData = {
 
 	<section class="wrap row privacy" id="privacy" aria-labelledby="privacy-h">
 		<h2 class="sec" id="privacy-h">{PRIVACY_TITLE}</h2>
-		<p>{PRIVACY_BODY} <a href={PRIVACY}>Read the privacy page</a>.</p>
+		<p>{PRIVACY_BODY} <Out href={PRIVACY}>Read the privacy page</Out>.</p>
 	</section>
 
 	<section class="wrap compare" id="compare" aria-labelledby="compare-h">
@@ -118,7 +119,7 @@ const structuredData = {
 		<p class="cmp-note">{compare.note}</p>
 		<details id="sources" class="sources">
 			<summary>Sources, checked {compare.checked}</summary>
-			<ul>{compare.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+			<ul>{compare.sources.map((s) => <li><Out href={s.url}>{s.label}</Out></li>)}</ul>
 		</details>
 	</section>
 
@@ -133,9 +134,9 @@ const structuredData = {
 		<h2 class="sec" id="contribute-h">Found a bug? Want to help?</h2>
 		<p>Bugs and feature requests go to GitHub Issues. The contributing guide covers building it from source and sending a change.</p>
 		<ul class="links">
-			<li><a href={ISSUES}>Report a bug or ask for a feature</a></li>
-			<li><a href={CONTRIBUTING}>The contributing guide</a></li>
-			<li><a href={GH}>The source on GitHub</a></li>
+			<li><Out href={ISSUES}>Report a bug or ask for a feature</Out></li>
+			<li><Out href={CONTRIBUTING}>The contributing guide</Out></li>
+			<li><Out href={GH}>The source on GitHub</Out></li>
 		</ul>
 	</section>
 

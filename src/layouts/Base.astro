@@ -1,4 +1,5 @@
 ---
+import Out from '../components/Out.astro';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { CHANGELOG, DOCS, DOWNLOAD, GH, JOE, LICENSE, PRIVACY, VERSION } from '../data/site';
@@ -76,10 +77,10 @@ const CSP = [
 		<header class="wrap bar">
 			<a class="brand" href="/"><Logo />Screencast Director</a>
 			<nav aria-label="Main">
-				<a href={`/#features`}>Features</a>
-				<a href={`/#compare`}>Compare</a>
-				<a href={DOCS}>Docs</a>
-				<a href={GH}>GitHub</a>
+				<a href="/#features">Features</a>
+				<a href="/#compare">Compare</a>
+				<Out href={DOCS}>Docs</Out>
+				<Out href={GH}>GitHub</Out>
 			</nav>
 			<a class="btn small plausible-event-name=Download" href={DOWNLOAD}>Download</a>
 		</header>
@@ -94,14 +95,14 @@ const CSP = [
 			<nav aria-label="Footer">
 				<ul>
 					<li><a class="plausible-event-name=Download" href={DOWNLOAD}>Download</a></li>
-					<li><a href={GH}>GitHub</a></li>
-					<li><a href={DOCS}>Docs</a></li>
-					<li><a href={PRIVACY}>Privacy</a></li>
-					<li><a href={CHANGELOG}>Changelog</a></li>
-					<li><a href={LICENSE}>License</a></li>
+					<li><Out href={GH}>GitHub</Out></li>
+					<li><Out href={DOCS}>Docs</Out></li>
+					<li><Out href={PRIVACY}>Privacy</Out></li>
+					<li><Out href={CHANGELOG}>Changelog</Out></li>
+					<li><Out href={LICENSE}>License</Out></li>
 				</ul>
 			</nav>
-			<p>Made by <a href={JOE}>Joe Karlsson</a>.</p>
+			<p>Made by <Out href={JOE}>Joe Karlsson</Out>.</p>
 		</footer>
 		<script>
 			import '../scripts/analytics.js';
