@@ -1,0 +1,12 @@
+# Decisions
+
+Joe's verdicts on the site's design, newest last. These outrank DESIGN.md.
+
+## 2026-12-09: round 1 (six directions: timeline, ask for it, marked-up transcript, shortcut, slate, before and after)
+
+- **Positioning:** lead with what it is, an AI video editor for screen recordings: you edit by asking, then fine-tune it yourself. Round 1 buried that.
+- **Headline:** A's "Your screencast, edited before you open the timeline" is the right idea; make it clearer that this is an AI editor.
+- **"The talking rule": gone everywhere.** Joe strongly dislikes the name and wants it nowhere on the site. Describe what the draft does (cuts dead air, speeds up typing, zooms to clicks, captions) without naming a rule.
+- **Palette:** B's (white, biro blue #1a4be0, one black band) for its cleanness.
+- **Logo:** B's braces-and-play mark is out. Wants a mark with an AI signal in it.
+- **Concept:** the timeline (A) is okay, but the site should read as "editor plus AI", not only a timeline.
