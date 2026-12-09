@@ -35,6 +35,13 @@ test('every Download button downloads the newest release zip', async ({ page }) 
 	for (const href of hrefs) expect(href).toBe('https://github.com/JoeKarlsson/screencast-director/releases/latest/download/Screencast-Director.zip');
 });
 
+test('each Download button tells Plausible where it sits', async ({ page }) => {
+	await page.goto('./');
+	const where = await page.getByRole('link', { name: /^Download/ }).evaluateAll((links) =>
+		links.map((a) => a.className.match(/plausible-event-where=(\S+)/)?.[1]));
+	expect(where.sort()).toEqual(['end', 'footer', 'header', 'hero']);
+});
+
 test('every link that leaves the page opens in a new tab, except Download', async ({ page }) => {
 	await page.goto('./');
 	const offsite = await page.locator('a[href^="http"]').evaluateAll((links) =>
@@ -60,23 +67,6 @@ test('a missing page answers 404 with a way home', async ({ page }) => {
 	await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
 
-test('hovering a feature lights its area and plays its clip of the app', async ({ page, browserName, isMobile }) => {
-	const errors = watchErrors(page);
-	await page.goto('./');
-	const row = page.locator('.flist button[data-spot="camera"]');
-	if (isMobile) await row.tap();
-	else await row.hover();
-	await expect(row).toHaveAttribute('aria-current', 'true');
-	await expect(page.locator('.spot-camera')).toHaveClass(/\bon\b/);
-	const video = page.locator('[data-map-video]');
-	await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
-	// Playwright's WebKit can't play H.264
-	if (browserName !== 'webkit') await expect(video).toHaveClass(/\bon\b/);
-	await page.keyboard.press('Escape');
-	await expect(row).not.toHaveAttribute('aria-current');
-	expect(errors).toEqual([]);
-});
-
 test('every feature in the list has its clip', async ({ page, request }) => {
 	await page.goto('./');
 	const ids = await page.locator('.flist button[data-spot]').evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset.spot));
@@ -88,16 +78,55 @@ test('every feature in the list has its clip', async ({ page, request }) => {
 	}
 });
 
-test('the map tours the features on arrival, and a hovered one stays', async ({ page, browserName, isMobile }) => {
-	test.skip(browserName === 'webkit', "Playwright's WebKit can't play H.264, so a clip never ends");
-	test.skip(isMobile, 'hover');
-	await page.goto('./');
-	const video = page.locator('[data-map-video]');
-	await expect(video).toHaveAttribute('src', '/media/feature-draft.mp4');
-	await expect(video).toHaveAttribute('src', '/media/feature-ask.mp4', { timeout: 15_000 });
-	await page.locator('.flist button[data-spot="camera"]').hover();
-	await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
-	expect(await video.evaluate((v: HTMLVideoElement) => v.loop)).toBe(true);
+// Only these tests play clips (the config turns motion off for the rest; see why there).
+test.describe('with clips playing', () => {
+	test.use({ reducedMotion: 'no-preference' });
+
+	test('picking a feature or a demo ask is counted once, and the tour is not', async ({ page, isMobile }) => {
+		await page.goto('./');
+		const events = () => page.evaluate(() =>
+			((window as any).plausible.q ?? []).map((args: any[]) => `${args[0]}:${args[1]?.props?.name}`));
+		// The tour has started on its own by now, and counts nothing
+		await expect(page.locator('[data-map-video]')).toHaveAttribute('src', /feature-/);
+		const camera = page.locator('.flist button[data-spot="camera"]');
+		for (let i = 0; i < 2; i++) {
+			if (isMobile) await camera.tap();
+			else await camera.click();
+			await page.keyboard.press('Escape');
+		}
+		await page.locator('[data-ask="cut"]').click();
+		await page.locator('[data-ask="cut"]').click();
+		await expect.poll(events).toEqual(['Feature:camera', 'Demo ask:cut']);
+	});
+
+	test('hovering a feature lights its area and plays its clip of the app', async ({ page, browserName, isMobile }) => {
+		const errors = watchErrors(page);
+		await page.goto('./');
+		const row = page.locator('.flist button[data-spot="camera"]');
+		if (isMobile) await row.tap();
+		else await row.hover();
+		await expect(row).toHaveAttribute('aria-current', 'true');
+		await expect(page.locator('.spot-camera')).toHaveClass(/\bon\b/);
+		const video = page.locator('[data-map-video]');
+		await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
+		// Playwright's WebKit can't play H.264
+		if (browserName !== 'webkit') await expect(video).toHaveClass(/\bon\b/);
+		await page.keyboard.press('Escape');
+		await expect(row).not.toHaveAttribute('aria-current');
+		expect(errors).toEqual([]);
+	});
+
+	test('the map tours the features on arrival, and a hovered one stays', async ({ page, browserName, isMobile }) => {
+		test.skip(browserName === 'webkit', "Playwright's WebKit can't play H.264, so a clip never ends");
+		test.skip(isMobile, 'hover');
+		await page.goto('./');
+		const video = page.locator('[data-map-video]');
+		await expect(video).toHaveAttribute('src', '/media/feature-draft.mp4');
+		await expect(video).toHaveAttribute('src', '/media/feature-ask.mp4', { timeout: 15_000 });
+		await page.locator('.flist button[data-spot="camera"]').hover();
+		await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
+		expect(await video.evaluate((v: HTMLVideoElement) => v.loop)).toBe(true);
+	});
 });
 
 test('the demo timeline comes to the lengths the app shows', async ({ page }) => {

@@ -54,10 +54,16 @@ if (map) {
 		});
 	}
 
+	const counted = new Set();
 	function light(id, { tour = false } = {}) {
 		clearTimeout(pending);
 		touring = tour;
 		video.loop = !tour;
+		// Counts each feature once per visit, and only when the visitor picked it (not the tour).
+		if (!tour && id && !counted.has(id)) {
+			counted.add(id);
+			window.plausible?.('Feature', { props: { name: id } });
+		}
 		if (id === current) return;
 		current = id;
 		const spot = spots.find((s) => s.dataset.spot === id);

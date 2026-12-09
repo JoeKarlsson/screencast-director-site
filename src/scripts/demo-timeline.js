@@ -54,6 +54,7 @@ if (demo) {
 			ask.setAttribute('aria-pressed', String(pressed));
 			demo.classList.toggle(`did-${ask.dataset.ask}`, pressed);
 			layout();
+			if (pressed) window.plausible?.('Demo ask', { props: { name: ask.dataset.ask } });
 		});
 	}
 	demo.querySelector('[data-demo-reset]').addEventListener('click', () => {

@@ -1,5 +1,6 @@
 // Plausible (self-hosted), skipped for bots and headless browsers. Counts page
-// views, Download clicks, outbound links, 404s from the not-found page (<html data-page="not-found">) and the
+// views, Download clicks (with where=hero|header|end|footer|404), outbound links, the features and demo
+// asks a visitor picks (feature-map.js, demo-timeline.js), 404s from the not-found page (<html data-page="not-found">) and the
 // first uncaught error on a page, so breakage on the live site shows up.
 // Nothing about how anyone reads is sent.
 (function () {
