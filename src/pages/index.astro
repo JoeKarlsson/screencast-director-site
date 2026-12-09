@@ -5,15 +5,16 @@ import Base from '../layouts/Base.astro';
 import editor from '../assets/editor.png';
 import compare from '../data/compare.json';
 import {
-	CLI_CODE, CLI_DOCS, CONTRIBUTING, DEMO_ASKS, DEMO_SEGMENTS, DEMO_TITLES, DESCRIPTION, DOWNLOAD, FAQ, GH, HEADLINE, ISSUES, LEDE, MORE,
-	PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RELEASES, RELEASED_SHORT, REQUIREMENTS, SPOTS, TITLE, VERSION,
+	CLI_CODE, CLI_DOCS, CONTRIBUTING, DEMO_ASKS, DEMO_SEGMENTS, DEMO_TITLES, DESCRIPTION, DOWNLOAD, FAQ, FEATURES, GH, HEADLINE, ISSUES, LEDE,
+	PLAN_BODY, PLAN_FORMAT, PLAN_TITLE, PRIVACY, PRIVACY_BODY, PRIVACY_TITLE, RELEASES, RELEASED_SHORT, REQUIREMENTS, TITLE, VERSION,
 } from '../data/site';
 
 const columns = [
 	{ kind: 'ai', heading: 'What the AI does' },
 	{ kind: 'hand', heading: 'What you fine-tune' },
 ] as const;
-const number = (id: string) => SPOTS.findIndex((s) => s.id === id) + 1;
+const areas = FEATURES.filter((f) => f.area);
+const number = (id: string) => areas.findIndex((f) => f.id === id) + 1;
 
 const structuredData = {
 	'@type': 'SoftwareApplication',
@@ -48,7 +49,7 @@ const structuredData = {
 				fetchpriority="high"
 			/>
 			<video class="map-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-map-video></video>
-			{SPOTS.map((s, i) => <span class={`spot spot-${s.id} ${s.kind}`} data-spot={s.id} data-n={i + 1} aria-hidden="true"></span>)}
+			{areas.map((f, i) => <span class={`spot spot-${f.id} ${f.kind}`} data-spot={f.id} data-n={i + 1} aria-hidden="true"></span>)}
 			<div class="tip" aria-hidden="true" data-tip><b></b><span></span></div>
 		</figure>
 		<p class="map-hint" data-map-hint>Hover or tap a feature to watch it in the app.</p>
@@ -57,16 +58,13 @@ const structuredData = {
 				<div>
 					<h2 class="flist-h">{c.heading}</h2>
 					<ul>
-						{SPOTS.filter((s) => s.kind === c.kind).map((s) => (
+						{FEATURES.filter((f) => f.kind === c.kind).map((f) => (
 							<li class={c.kind}>
-								<button type="button" data-spot={s.id}>
-									<span class="n" aria-hidden="true">{number(s.id)}</span>
-									<span><b>{s.title}</b><span class="d">{s.body}</span></span>
+								<button type="button" data-spot={f.id}>
+									<span class={f.area ? 'n' : 'n play'} aria-hidden="true">{f.area ? number(f.id) : ''}</span>
+									<span><b>{f.title}</b><span class="d">{f.body}</span></span>
 								</button>
 							</li>
-						))}
-						{MORE.filter((s) => s.kind === c.kind).map((s) => (
-							<li><span class="n" aria-hidden="true"></span><span><b>{s.title}</b><span class="d">{s.body}</span></span></li>
 						))}
 					</ul>
 				</div>

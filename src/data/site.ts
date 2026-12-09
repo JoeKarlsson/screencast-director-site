@@ -34,29 +34,27 @@ export const HEADLINE = 'Your screen recording, edited by AI before you open the
 export const LEDE =
 	'A free, open-source video editor for Mac. Stop recording and the first cut is done. Ask Claude for changes, then fine-tune it yourself.';
 
-export interface Spot {
+export interface Feature {
 	id: string;
 	kind: 'ai' | 'hand';
 	title: string;
 	body: string;
+	// Has a numbered area on src/assets/editor.png (positioned by .spot-<id> in global.css)
+	area?: boolean;
 }
 
-// The areas on src/assets/editor.png that play public/media/feature-<id>.mp4 when hovered or tapped.
-// Clips and screenshot are the real app on the publish-demo recording (1:18.5 recorded, 0:44.3 edited).
-export const SPOTS: Spot[] = [
-	{ id: 'draft', kind: 'ai', title: 'The draft, done when you stop', body: 'Dead air cut, captions word by word, your name in a lower third. 1:18.5 recorded, 0:44.3 left.' },
-	{ id: 'ask', kind: 'ai', title: 'Ask Claude', body: '"Tighten the pauses" takes it to 0:41.3 and lists each change. ⌘Z undoes it.' },
-	{ id: 'publish', kind: 'ai', title: 'Everything you post, drafted', body: 'Captions, chapters, a transcript and thumbnails from your clearest camera frames.' },
-	{ id: 'timeline', kind: 'hand', title: 'A real timeline', body: 'Every cut, zoom, layout and title is a bar you can drag. Z adds a zoom, C splits a clip.' },
-	{ id: 'camera', kind: 'hand', title: 'Your camera, framed', body: 'Screen only, side by side, camera only or a bubble, anywhere on the timeline. 1 to 4 switch them.' },
-];
-
-// One-line features with no area on the screenshot, from docs/cli.md and the README
-export const MORE: Spot[] = [
-	{ id: 'speed', kind: 'ai', title: 'Speeds up the boring parts', body: 'Typing without talking plays at 3x and other mouse work at 1.5x. Talking stays at 1x.' },
-	{ id: 'zoom', kind: 'ai', title: 'Zooms in on your clicks', body: 'Clusters of clicks and typing get a zoom, with nothing to keyframe.' },
-	{ id: 'formats', kind: 'hand', title: 'Every format', body: '16:9, 9:16, square or 4:5, up to 4K.' },
-	{ id: 'profiles', kind: 'hand', title: 'Your look, saved', body: 'A profile holds your fonts, colors, captions, music and logo. Share it as a .sdpack.' },
+// Each plays public/media/feature-<id>.mp4, the real app on the publish-demo recording (1:18.5 recorded,
+// 0:44.3 edited), over the editor screenshot. Listed in tour order.
+export const FEATURES: Feature[] = [
+	{ id: 'draft', kind: 'ai', area: true, title: 'The draft, done when you stop', body: 'Dead air cut, captions word by word, your name in a lower third. 1:18.5 recorded, 0:44.3 left.' },
+	{ id: 'ask', kind: 'ai', area: true, title: 'Ask Claude', body: '"Tighten the pauses" takes it to 0:41.3 and lists each change. ⌘Z undoes it.' },
+	{ id: 'publish', kind: 'ai', area: true, title: 'Everything you post, drafted', body: 'Captions, chapters, a transcript and thumbnails from your clearest camera frames.' },
+	{ id: 'speed', kind: 'ai', title: 'Speeds up the boring parts', body: 'Typing without talking plays at 3x and other mouse work at 1.5x. Set any clip from 1x to 8x.' },
+	{ id: 'zoom', kind: 'ai', title: 'Zooms in on your clicks', body: 'The draft zooms on clusters of clicks and typing. Z adds a zoom aimed at your last click.' },
+	{ id: 'timeline', kind: 'hand', area: true, title: 'A real timeline', body: 'Every cut, zoom, layout and title is a bar you can drag. Z adds a zoom, C splits a clip.' },
+	{ id: 'camera', kind: 'hand', area: true, title: 'Your camera, framed', body: 'Screen only, side by side, camera only or a bubble, anywhere on the timeline. 1 to 4 switch them.' },
+	{ id: 'format', kind: 'hand', title: 'Every format', body: '16:9, 9:16, square or 4:5, up to 4K.' },
+	{ id: 'profiles', kind: 'hand', title: 'Your look, saved', body: 'Backgrounds, frames, fonts, captions, music and logo in a profile. Share it as a .sdpack.' },
 ];
 
 // The publish-demo edit from its plan.json (bin/director describe): source seconds kept or cut, plus
@@ -84,7 +82,7 @@ director gif ~/Movies/Screencast\\ Director/publish-demo --from 10 --to 18`;
 
 export const PRIVACY_TITLE = 'It stays on your Mac';
 export const PRIVACY_BODY =
-	"Speech is transcribed on your Mac with whisper.cpp. The app has no account, no analytics and no update check. The input log notes that a key was pressed, never what you typed. Your transcript only goes to the AI provider you picked, and the privacy page lists every network call the app can make.";
+	'Speech is transcribed on your Mac, and the app has no account, analytics or update check. Your transcript only goes to the AI provider you pick.';
 
 // Every answer comes from the app's README or docs/privacy.md
 export const FAQ: { q: string; a: string }[] = [

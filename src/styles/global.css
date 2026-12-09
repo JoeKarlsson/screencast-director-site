@@ -376,20 +376,8 @@ h1 {
 	margin: 0;
 	padding: 0;
 }
-.flist li,
-.flist li button {
-	display: grid;
-	grid-template-columns: 26px minmax(0, 1fr);
-	gap: 14px;
-	align-items: start;
-}
 .flist li {
 	border-top: 1px solid var(--rule);
-	padding: 14px 0;
-}
-.flist li:has(button) {
-	padding: 0;
-	display: block;
 }
 .flist li button {
 	all: unset;
@@ -418,8 +406,22 @@ h1 {
 	display: grid;
 	place-items: center;
 }
-.flist .n:empty {
+/* Features with no area on the screenshot: a play mark in place of a number */
+.flist .n.play {
 	background: none;
+	border: 2px solid var(--blue);
+}
+.flist .n.play::after {
+	content: '';
+	margin-left: 3px;
+	border-left: 9px solid var(--blue);
+	border-block: 6px solid transparent;
+}
+.flist .hand .n.play {
+	border-color: var(--black);
+}
+.flist .hand .n.play::after {
+	border-left-color: var(--black);
 }
 .flist b {
 	display: block;

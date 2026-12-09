@@ -1,5 +1,6 @@
-// Hover or tap an area of the editor screenshot, or its row in the list under it, and that area
-// lights up, a note appears beside it and the matching clip of the real app plays over the screenshot.
+// The editor screenshot plays clips of the real app. While nobody is choosing, it tours through every
+// feature in list order, lighting its area and row. Hover, tap or focus a feature (an area or its row)
+// and its clip loops until you leave; then the tour carries on from the next one.
 
 const map = document.querySelector('[data-map]');
 if (map) {
@@ -10,9 +11,12 @@ if (map) {
 	const list = document.querySelector('.flist');
 	const spots = [...map.querySelectorAll('.spot')];
 	const rows = [...list.querySelectorAll('button[data-spot]')];
+	const order = rows.map((r) => r.dataset.spot);
 	const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 	const canHover = matchMedia('(hover: hover)');
 	let current = null;
+	let touring = false;
+	let onScreen = false;
 	let pending = 0;
 
 	video.addEventListener('playing', () => video.classList.add('on'));
@@ -42,17 +46,28 @@ if (map) {
 		tip.style.transformOrigin = origin ?? `${originX}px ${top === above ? '100%' : '0'}`;
 	}
 
-	function light(id) {
+	function play() {
+		if (!onScreen) return;
+		// Moving to another feature pauses this play before it starts, which rejects it with AbortError
+		video.play().catch((error) => {
+			if (error.name !== 'AbortError') throw error;
+		});
+	}
+
+	function light(id, { tour = false } = {}) {
 		clearTimeout(pending);
+		touring = tour;
+		video.loop = !tour;
 		if (id === current) return;
 		current = id;
-		map.classList.toggle('lit', Boolean(id));
-		for (const s of spots) s.classList.toggle('on', s.dataset.spot === id);
+		const spot = spots.find((s) => s.dataset.spot === id);
+		map.classList.toggle('lit', Boolean(spot));
+		for (const s of spots) s.classList.toggle('on', s === spot);
 		for (const r of rows) {
 			if (r.dataset.spot === id) r.setAttribute('aria-current', 'true');
 			else r.removeAttribute('aria-current');
 		}
-		tip.classList.toggle('on', Boolean(id));
+		tip.classList.toggle('on', Boolean(spot));
 		video.classList.remove('on');
 		video.pause();
 		if (!id) {
@@ -61,30 +76,38 @@ if (map) {
 		}
 
 		const row = rows.find((r) => r.dataset.spot === id);
-		// On a phone the note is hidden, so the caption under the map names what's playing
+		// Names what's playing; on a phone, and for features with no area, it's the only label
 		hint.textContent = row.querySelector('b').textContent;
-		tip.querySelector('b').textContent = row.querySelector('b').textContent;
-		tip.querySelector('span').textContent = row.querySelector('.d').textContent;
-		placeTip(spots.find((s) => s.dataset.spot === id));
+		if (spot) {
+			tip.querySelector('b').textContent = row.querySelector('b').textContent;
+			tip.querySelector('span').textContent = row.querySelector('.d').textContent;
+			placeTip(spot);
+		}
 
 		if (reduceMotion.matches) return;
 		const src = `/media/feature-${id}.mp4`;
 		if (!video.src.endsWith(src)) video.src = src;
 		video.currentTime = 0;
-		// Moving to another area pauses this play before it starts, which rejects it with AbortError
-		video.play().catch((error) => {
-			if (error.name !== 'AbortError') throw error;
-		});
+		play();
 	}
 
-	// A pointer passing over areas on its way somewhere else shouldn't light (and download) each one
-	const later = (id, ms) => {
+	const tourFrom = (id) => light(order[(order.indexOf(id) + 1) % order.length], { tour: true });
+	video.addEventListener('ended', () => touring && tourFrom(current));
+
+	// When the visitor lets go, the tour picks up after what they were watching
+	const release = () => {
+		if (reduceMotion.matches) light(null);
+		else tourFrom(current ?? order.at(-1));
+	};
+
+	// A pointer passing over features on its way somewhere else shouldn't light (and download) each one
+	const later = (action, ms) => {
 		clearTimeout(pending);
-		pending = setTimeout(() => light(id), ms);
+		pending = setTimeout(action, ms);
 	};
 
 	for (const el of [...spots, ...rows]) {
-		el.addEventListener('mouseenter', () => canHover.matches && later(el.dataset.spot, 120));
+		el.addEventListener('mouseenter', () => canHover.matches && later(() => light(el.dataset.spot), 120));
 		el.addEventListener('mouseleave', () => canHover.matches && clearTimeout(pending));
 		el.addEventListener('click', () => light(el.dataset.spot));
 	}
@@ -99,13 +122,21 @@ if (map) {
 			});
 		}
 	}
-	for (const area of [map, list]) area.addEventListener('mouseleave', () => canHover.matches && later(null, 150));
+	for (const area of [map, list]) area.addEventListener('mouseleave', () => canHover.matches && later(release, 150));
 	// Moving from the list up to the map keeps the clip playing on the way
 	map.addEventListener('mouseenter', () => clearTimeout(pending));
 	list.addEventListener('focusout', (e) => {
-		if (!list.contains(e.relatedTarget)) light(null);
+		if (!list.contains(e.relatedTarget)) release();
 	});
 	document.addEventListener('keydown', (e) => {
 		if (e.key === 'Escape') light(null);
 	});
+
+	// Clips play only while the map is on screen
+	new IntersectionObserver(([entry]) => {
+		onScreen = entry.isIntersecting;
+		if (!onScreen) video.pause();
+		else if (current) play();
+		else if (!reduceMotion.matches) light(order[0], { tour: true });
+	}).observe(map);
 }

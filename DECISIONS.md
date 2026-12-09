@@ -35,3 +35,10 @@ Joe's verdicts on the site's design, newest last. These outrank DESIGN.md.
 
 - **Links that leave the page open in a new tab** (GitHub, docs, sources, anything off-site). Download stays in place: it downloads a file.
 - **Videos over stills:** it's a video app, so the features should show as videos rather than a still screenshot. (Joe, mid-build of A and C.)
+
+## 2026-12-09: review of the hover-to-play build
+
+- **The hero video plays on arrival**, not only on hover.
+- **Clips are too slow and unclear:** gaps and pauses make it hard to see what's happening. Tighten or speed them up, and loop while hovered.
+- **Every feature gets a clip,** including speed-ups, zooms on clicks, every format and saved looks, not just the five on the screenshot.
+- **"It stays on your Mac" is way too long.**

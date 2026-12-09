@@ -77,15 +77,27 @@ test('hovering a feature lights its area and plays its clip of the app', async (
 	expect(errors).toEqual([]);
 });
 
-test('every feature area has its clip', async ({ page, request }) => {
+test('every feature in the list has its clip', async ({ page, request }) => {
 	await page.goto('./');
-	const ids = await page.locator('.spot').evaluateAll((spots) => spots.map((s) => (s as HTMLElement).dataset.spot));
-	expect(ids.length).toBe(5);
+	const ids = await page.locator('.flist button[data-spot]').evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset.spot));
+	expect(ids.length).toBe(9);
 	for (const id of ids) {
 		const clip = await request.get(`media/feature-${id}.mp4`);
 		expect(clip.status(), id).toBe(200);
 		expect(clip.headers()['content-type'], id).toContain('video/mp4');
 	}
+});
+
+test('the map tours the features on arrival, and a hovered one stays', async ({ page, browserName, isMobile }) => {
+	test.skip(browserName === 'webkit', "Playwright's WebKit can't play H.264, so a clip never ends");
+	test.skip(isMobile, 'hover');
+	await page.goto('./');
+	const video = page.locator('[data-map-video]');
+	await expect(video).toHaveAttribute('src', '/media/feature-draft.mp4');
+	await expect(video).toHaveAttribute('src', '/media/feature-ask.mp4', { timeout: 15_000 });
+	await page.locator('.flist button[data-spot="camera"]').hover();
+	await expect(video).toHaveAttribute('src', '/media/feature-camera.mp4');
+	expect(await video.evaluate((v: HTMLVideoElement) => v.loop)).toBe(true);
 });
 
 test('the demo timeline comes to the lengths the app shows', async ({ page }) => {
