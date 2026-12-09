@@ -10,3 +10,8 @@ Joe's verdicts on the site's design, newest last. These outrank DESIGN.md.
 - **Palette:** B's (white, biro blue #1a4be0, one black band) for its cleanness.
 - **Logo:** B's braces-and-play mark is out. Wants a mark with an AI signal in it.
 - **Concept:** the timeline (A) is okay, but the site should read as "editor plus AI", not only a timeline.
+
+## 2026-12-09: round 2 (R1 editor labeled, R2 ask then fine-tune, R3 timeline with an AI track; logos L1-L4)
+
+- **Approved: R1**, "Your screen recording, edited by AI before you open the timeline": the real editor screenshot with three numbered pins (the draft, the timeline, the Ask box), features split into "What the AI does" and "What you fine-tune".
+- **Logo: L2**, three timeline clips with a four-point spark beside them (picked over the chat bubble, the talking clip and the spark playhead).
