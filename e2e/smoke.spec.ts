@@ -78,6 +78,21 @@ test('every feature in the list has its clip', async ({ page, request }) => {
 	}
 });
 
+test('a feature that scrolls under a still pointer is not picked', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'hover');
+	await page.goto('./');
+	const timeline = page.locator('.flist button[data-spot="timeline"]');
+	await timeline.scrollIntoViewIfNeeded();
+	const row = (await timeline.boundingBox())!;
+	// Rest the pointer just above the row, then scroll the row up under it, as the map's own scroll does
+	await page.mouse.move(row.x + row.width / 2, row.y - 40);
+	await page.evaluate((by) => scrollBy(0, by), row.height / 2 + 40);
+	await expect.poll(() => page.evaluate(() => document.querySelector('.flist button[data-spot="timeline"]')!.matches(':hover'))).toBe(true);
+	await page.waitForTimeout(300);
+	await expect(timeline).not.toHaveAttribute('aria-current');
+	expect(await page.evaluate(() => ((window as any).plausible.q ?? []).length)).toBe(0);
+});
+
 // Only these tests play clips (the config turns motion off for the rest; see why there).
 test.describe('with clips playing', () => {
 	test.use({ reducedMotion: 'no-preference' });

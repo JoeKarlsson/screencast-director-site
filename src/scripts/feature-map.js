@@ -112,9 +112,19 @@ if (map) {
 		pending = setTimeout(action, ms);
 	};
 
+	// Hover starts on a real pointer move, not mouseenter: a scroll (the map bringing itself into view)
+	// slides features under a still pointer, firing mouseenter only, and those counted as picks
+	let hovered = null;
 	for (const el of [...spots, ...rows]) {
-		el.addEventListener('mouseenter', () => canHover.matches && later(() => light(el.dataset.spot), 120));
-		el.addEventListener('mouseleave', () => canHover.matches && clearTimeout(pending));
+		el.addEventListener('pointermove', () => {
+			if (!canHover.matches || hovered === el) return;
+			hovered = el;
+			later(() => light(el.dataset.spot), 120);
+		});
+		el.addEventListener('mouseleave', () => {
+			if (hovered === el) hovered = null;
+			if (canHover.matches) clearTimeout(pending);
+		});
 		el.addEventListener('click', () => light(el.dataset.spot));
 	}
 	for (const r of rows) {
