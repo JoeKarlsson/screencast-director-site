@@ -1,0 +1,5 @@
+# Links to other sites only: the Playwright suite already checks every page on this site loads.
+scheme = ["https", "http"]
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
